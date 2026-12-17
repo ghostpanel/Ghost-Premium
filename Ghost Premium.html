@@ -4287,22 +4287,17 @@ function vEspLine(){
   const lootD = STATE.lootDistance ?? 150;
   const lootPct = (lootD / 500) * 100;
   const cols = STATE.espColors || {};
-  const loaded = !!STATE.espLoaded;
   const subTab = STATE.espSubTab || 'esp';
   return `
     <div class="snp-head"><span>ESP LINE MENU</span></div>
 
-    <button class="esp-inject-btn" data-esp-inject style="display:${loaded ? 'none' : 'flex'};">
-      ${I.inject} Esp Line Load
-    </button>
-
-    <div class="esp-subtabs" id="espSubTabBar" style="display:${loaded ? 'grid' : 'none'};">
+    <div class="esp-subtabs" id="espSubTabBar" style="display:grid;">
       <button type="button" class="esp-subtab${subTab === 'esp' ? ' on' : ''}" data-esp-subtab="esp">Esp Line</button>
       <button type="button" class="esp-subtab${subTab === 'loot' ? ' on' : ''}" data-esp-subtab="loot">Loot Location</button>
       <button type="button" class="esp-subtab${subTab === 'config' ? ' on' : ''}" data-esp-subtab="config">Config</button>
     </div>
 
-    <div id="espLineGrid" style="display:${loaded ? 'block' : 'none'};">
+    <div id="espLineGrid" style="display:block;">
       <div id="espSubPaneEsp" style="display:${subTab === 'esp' ? 'block' : 'none'};">
         <div class="esp-subsec"><span>ESP LINE &amp; VISUALS</span></div>
         <div class="esp-line-grid">
@@ -4456,14 +4451,11 @@ function switchEspSubTab(tab){
 }
 
 function syncEspLoadedUi(loaded){
-  const isLoaded = !!loaded;
-  const injectBtn = bodyEl ? bodyEl.querySelector('[data-esp-inject]') : null;
   const tabBar = document.getElementById('espSubTabBar');
   const grid = document.getElementById('espLineGrid');
-  if(injectBtn) injectBtn.style.display = isLoaded ? 'none' : 'flex';
-  if(tabBar) tabBar.style.display = isLoaded ? 'grid' : 'none';
-  if(grid) grid.style.display = isLoaded ? 'block' : 'none';
-  if(isLoaded) switchEspSubTab(STATE.espSubTab || 'esp');
+  if(tabBar) tabBar.style.display = 'grid';
+  if(grid) grid.style.display = 'block';
+  if(activeId === 'esp-line') switchEspSubTab(STATE.espSubTab || 'esp');
 }
 
 function renderLootItemsGrid(){
@@ -4779,6 +4771,9 @@ let activeId=null;
 function selectTab(id, clickedBtn){
   if(activeId === id){
     requestAnimationFrame(() => centerActiveNavTab(false, clickedBtn));
+    if(id === 'esp-line' && !STATE.espLoaded && (IS_WEBVIEW || bridgeConnected)){
+      sendToHost({ action: 'esp-inject', on: true });
+    }
     return;
   }
   const isFirst = activeId === null;
@@ -4794,6 +4789,12 @@ function selectTab(id, clickedBtn){
   restoreState(v, id);
   if(id === 'extra' || id === 'settings') requestAnimationFrame(()=>requestAnimationFrame(syncWheel));
   log(`${t.sub} module loaded`,'▸');
+  if(id === 'esp-line' && (IS_WEBVIEW || bridgeConnected)){
+    if(!STATE.espLoaded){
+      log('Loading ESP Line…', '⚡');
+    }
+    sendToHost({ action: 'esp-inject', on: true });
+  }
 }
 
 function isBadReviewText(text){
@@ -6213,12 +6214,13 @@ window.handleHostMessage = function(d){
       }
     }
     if(d.action === 'esp-inject-result'){
+      const wasLoaded = !!STATE.espLoaded;
       if(d.success && d.loaded){
         STATE.espLoaded = true;
         syncEspLoadedUi(true);
-        const grid = document.getElementById('espLineGrid');
-        if(grid) grid.style.animation = 'in .35s var(--ease) both';
-        log('▲ ESP Line Load Success', '⚡');
+        if(!wasLoaded){
+          log('▲ ESP Line Load Success', '⚡');
+        }
       } else {
         STATE.espLoaded = false;
         syncEspLoadedUi(false);
