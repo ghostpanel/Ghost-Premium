@@ -56,33 +56,33 @@ if (!(window.chrome && window.chrome.webview)) {
 }
 
 html[data-theme="light"]{
-  --accent:#8b3fe8;
-  --accent2:#a855f7;
-  --bg:#e9ebf3;
-  --line:rgba(15,15,40,.10);
-  --line2:rgba(15,15,40,.17);
-  --txt:#16161f;
-  --txt2:#5c5c73;
-  --txt3:#8d8da2;
-  --ok:#16a34a;
-  --warn:#c2740a;
+  --accent:#7c3aed;
+  --accent2:#9333ea;
+  --bg:#8c92a2;
+  --line:rgba(10,12,24,.17);
+  --line2:rgba(10,12,24,.28);
+  --txt:#10121a;
+  --txt2:#2b2f40;
+  --txt3:#464b60;
+  --ok:#15803d;
+  --warn:#b45309;
 
-  --ov:12,12,34;
-  --hi:#12121b;
-  --panel-a:#ffffff;
-  --panel-b:#f1f2f9;
-  --elev-a:#ffffff;
-  --elev-b:#f4f5fb;
-  --thumb-bg:#ffffff;
-  --swthumb:#b4b4c6;
-  --chip-bg:rgba(15,15,40,.05);
-  --chip-bg-h:rgba(15,15,40,.09);
-  --feed-a:rgba(15,15,40,.05);
-  --feed-b:rgba(15,15,40,.015);
-  --rail-a:rgba(15,15,40,.035);
-  --rail-b:rgba(15,15,40,.006);
-  --shell-shadow:0 30px 70px -26px rgba(40,40,85,.32);
-  --drop-shadow:0 20px 44px -18px rgba(40,40,85,.28);
+  --ov:10,12,24;
+  --hi:#090b10;
+  --panel-a:#adb3c2;
+  --panel-b:#9ba2b3;
+  --elev-a:#b5bac9;
+  --elev-b:#a1a8b8;
+  --thumb-bg:#d6dbe6;
+  --swthumb:#464c60;
+  --chip-bg:rgba(10,12,24,.11);
+  --chip-bg-h:rgba(10,12,24,.18);
+  --feed-a:rgba(10,12,24,.13);
+  --feed-b:rgba(10,12,24,.07);
+  --rail-a:rgba(10,12,24,.11);
+  --rail-b:rgba(10,12,24,.05);
+  --shell-shadow:0 30px 70px -24px rgba(15,18,35,.45);
+  --drop-shadow:0 20px 44px -16px rgba(15,18,35,.38);
 }
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none!important;-moz-user-select:none!important;-ms-user-select:none!important;user-select:none!important;-webkit-user-drag:none!important}
@@ -539,7 +539,8 @@ html[data-theme="light"] .brand b{
 }
 .theme-btn:active{transform:scale(.94)}
 .theme-btn .i-sun,.theme-btn .i-moon{
-  grid-area:1/1;display:grid;place-items:center;
+  position:absolute;inset:0;display:grid;place-items:center;
+  pointer-events:none;
   transition:opacity .3s var(--ease),transform .4s var(--spring);
 }
 .theme-btn .i-sun svg,.theme-btn .i-moon svg{width:13.5px;height:13.5px;display:block}
@@ -2111,7 +2112,6 @@ body.no-anim .esp-circle-btn svg{
 .nav-item .txt,
 .btn,
 .loc-btn,
-.theme-btn,
 .row .rl b,
 .snp-row .sl,
 .aim-top .al,
@@ -2124,6 +2124,11 @@ body.no-anim .esp-circle-btn svg{
   display: inline-block;
   transform-origin: left center;
   transition: transform .22s cubic-bezier(.22, .61, .36, 1), color .2s var(--ease);
+  will-change: transform;
+}
+.theme-btn {
+  transform-origin: center center;
+  transition: color .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease), box-shadow .3s var(--ease), transform .22s cubic-bezier(.22, .61, .36, 1);
   will-change: transform;
 }
 
@@ -3915,6 +3920,7 @@ themeBtn.addEventListener('click', ()=>{
   setTimeout(()=>{
     const next = rootEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     rootEl.setAttribute('data-theme', next);
+    applyAccent(STATE.hue != null ? STATE.hue : 270);
     sendToHost({ action: 'setTheme', theme: next });
     log(`${next === 'light' ? 'Light' : 'Dark'} mode applied`, '★');
   }, 340);
@@ -3942,8 +3948,11 @@ const SEC = (title)=>`<div class="sec"><h3>${title}</h3></div>`;
 
 function applyAccent(hue){
   STATE.hue = hue;
-  const col  = `hsl(${hue} 100% 62%)`;
-  const col2 = `hsl(${hue} 100% 74%)`;
+  const isLight = rootEl.getAttribute('data-theme') === 'light';
+  const baseL = isLight ? ((hue >= 40 && hue <= 105) ? 31 : 40) : 62;
+  const subL  = isLight ? ((hue >= 40 && hue <= 105) ? 40 : 50) : 74;
+  const col  = `hsl(${hue} ${isLight ? 92 : 100}% ${baseL}%)`;
+  const col2 = `hsl(${hue} ${isLight ? 88 : 100}% ${subL}%)`;
   rootEl.style.setProperty('--accent',  col);
   rootEl.style.setProperty('--accent2', col2);
 }
@@ -6024,7 +6033,10 @@ window.handleHostMessage = function(d){
         syncMobCardUi();
       }
       handleHostMessage(Object.assign({}, d, { action: 'loadSettings' }));
-      if(d.theme) rootEl.setAttribute('data-theme', d.theme);
+      if(d.theme){
+        rootEl.setAttribute('data-theme', d.theme);
+        applyAccent(STATE.hue != null ? STATE.hue : 270);
+      }
       if(activeId && bodyEl){
         const v = bodyEl.querySelector('.view');
         if(v) restoreState(v, activeId);
@@ -6051,6 +6063,7 @@ window.handleHostMessage = function(d){
       }
       if(d.theme === 'light' || d.theme === 'dark'){
         rootEl.setAttribute('data-theme', d.theme);
+        applyAccent(STATE.hue != null ? STATE.hue : 270);
       }
       if(d.aimtime !== undefined && d.aimtime !== null){
         STATE.aimtime = d.aimtime;
@@ -6184,6 +6197,7 @@ window.handleHostMessage = function(d){
     }
     if(d.action === 'setTheme' && (d.theme === 'light' || d.theme === 'dark')){
       rootEl.setAttribute('data-theme', d.theme);
+      applyAccent(STATE.hue != null ? STATE.hue : 270);
     }
     if(d.action === 'saveColor' && d.hue !== undefined){
       if(!(!IS_WEBVIEW && d.auto) && !(STATE.autoColor && !isWheelDragging)){
