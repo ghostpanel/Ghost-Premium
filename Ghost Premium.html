@@ -4260,6 +4260,9 @@ function vAim(){
 }
 
 function vSniper(){
+  const snpD = STATE.snpDelay && STATE.snpDelay['sniper:snpDelay'] !== undefined ? STATE.snpDelay['sniper:snpDelay'] : 100;
+  const snpClamped = Math.max(10, Math.min(100, Number(snpD)));
+  const snpPct = ((snpClamped - 10) / (100 - 10)) * 100;
   return `
     <div class="snp-head"><span>SNIPER AIM</span></div>
 
@@ -4277,8 +4280,8 @@ function vSniper(){
     <div class="snp-row" id="snpDelayRow" style="display:${STATE.sw['sniper:load'] ? 'flex' : 'none'};">
       <div class="sl">Sniper Dealy Fix</div>
       <div class="snp-slider">
-        <input type="range" min="10" max="100" value="100" data-snp-delay style="--p:100%">
-        <div class="sv">50 ms</div>
+        <input type="range" min="10" max="100" value="${snpClamped}" data-snp-delay style="--p:${snpPct}%">
+        <div class="sv">${snpClamped} ms</div>
       </div>
     </div>
     <div style="height:8px"></div>
@@ -6279,6 +6282,15 @@ window.handleHostMessage = function(d){
       if(d.success && d.loaded){
         STATE.sw['extra:cam:load'] = true;
         if(chk) chk.classList.add('on');
+        if(d.value !== undefined) STATE.camDistance = Number(d.value);
+        const camSl = bodyEl ? bodyEl.querySelector('[data-cam-distance]') : null;
+        if(camSl && STATE.camDistance !== undefined){
+          const cv = Math.max(+camSl.min, Math.min(+camSl.max, Number(STATE.camDistance)));
+          camSl.value = cv;
+          camSl.style.setProperty('--p', ((cv - +camSl.min) / (+camSl.max - +camSl.min) * 100) + '%');
+          const cval = camSl.closest('.snp-slider')?.querySelector('.sv');
+          if(cval) cval.textContent = cv;
+        }
         if(camDistRow){
           camDistRow.style.display = 'flex';
           camDistRow.style.animation = 'in .35s var(--ease) both';
@@ -6308,6 +6320,15 @@ window.handleHostMessage = function(d){
       if(d.success && d.loaded){
         STATE.sw['sniper:load'] = true;
         if(chk) chk.classList.add('on');
+        if(d.value !== undefined) STATE.snpDelay['sniper:snpDelay'] = Number(d.value);
+        const snpSl = bodyEl ? bodyEl.querySelector('[data-snp-delay]') : null;
+        if(snpSl && STATE.snpDelay['sniper:snpDelay'] !== undefined){
+          const sv = Math.max(+snpSl.min, Math.min(+snpSl.max, Number(STATE.snpDelay['sniper:snpDelay'])));
+          snpSl.value = sv;
+          snpSl.style.setProperty('--p', ((sv - +snpSl.min) / (+snpSl.max - +snpSl.min) * 100) + '%');
+          const sval = snpSl.closest('.snp-slider')?.querySelector('.sv');
+          if(sval) sval.textContent = sv + ' ms';
+        }
         if(delayRow){
           delayRow.style.display = 'flex';
           delayRow.style.animation = 'in .35s var(--ease) both';
