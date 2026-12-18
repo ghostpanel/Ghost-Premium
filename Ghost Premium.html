@@ -3941,8 +3941,8 @@ function log(msg, tag){
   while(feedEl.children.length>60) feedEl.removeChild(feedEl.firstChild);
   feedEl.scrollTop=feedEl.scrollHeight;
 }
+let welcomeLogged = false;
 log('Emulator connected.','▲');
-setTimeout(()=>log('Welcome back, TEST USER.','★'),180);
 
 const SEC = (title)=>`<div class="sec"><h3>${title}</h3></div>`;
 
@@ -4895,6 +4895,14 @@ function applyUserInfo(d){
 
   const railExp = document.getElementById('railUserExp');
   if(railExp) railExp.textContent = expiry;
+
+  if(!welcomeLogged && d.username){
+    welcomeLogged = true;
+    const alreadyInFeed = feedEl && Array.from(feedEl.querySelectorAll('.m')).some(m => (m.textContent || '').startsWith('Welcome back,'));
+    if(!alreadyInFeed){
+      log(`Welcome back, ${username.toUpperCase()}.`, '★');
+    }
+  }
 
   if(activeId === 'user'){
     bodyEl.innerHTML = `<div class="view on">${VIEWS['user']()}</div>`;
