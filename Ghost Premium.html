@@ -1334,67 +1334,66 @@ input[type=range]::-moz-range-thumb{
 .btn svg{width:12px;height:12px}
 
 .wheel-wrap{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:2px 0;
+  display:block;
+  padding:2px 0 0;
 }
 
-.wheel{
+.color-grid-picker{
+  display:grid;
+  grid-template-columns:repeat(10, minmax(0, 1fr));
+  gap:3.5px;
+  padding:5px;
+  border-radius:var(--r-sm);
+  background:rgba(var(--ov),.025);
+  border:1px solid var(--line);
+  touch-action:none;
+}
+html[data-theme="light"] .color-grid-picker{
+  background:rgba(15,15,40,.04);
+}
+.color-cell{
   position:relative;
-  width:68px;height:68px;flex:0 0 auto;
-  border-radius:50%;
-  cursor:crosshair;
-  background:
-    radial-gradient(circle at 50% 50%,
-      rgba(255,255,255,.98) 0%,
-      rgba(255,255,255,.85) 18%,
-      rgba(255,255,255,.45) 40%,
-      rgba(255,255,255,0) 68%),
-    conic-gradient(from 90deg,
-      hsl(0   100% 55%),
-      hsl(30  100% 55%),
-      hsl(60  100% 55%),
-      hsl(90  100% 55%),
-      hsl(120 100% 55%),
-      hsl(150 100% 55%),
-      hsl(180 100% 55%),
-      hsl(210 100% 55%),
-      hsl(240 100% 55%),
-      hsl(270 100% 55%),
-      hsl(300 100% 55%),
-      hsl(330 100% 55%),
-      hsl(360 100% 55%));
-  box-shadow:
-    0 0 0 1px rgba(var(--ov),.10),
-    0 0 0 1px rgba(var(--ov),.05) inset,
-    0 8px 22px -10px rgba(0,0,0,.55),
-    0 0 26px -10px var(--accent);
-  transition:box-shadow .4s var(--ease);
+  height:19px;
+  border-radius:4px;
+  border:1px solid rgba(255,255,255,.14);
+  background:var(--sw-col,#a855f7);
+  cursor:pointer;
+  padding:0;
+  display:grid;
+  place-items:center;
+  outline:none;
+  transition:transform .14s var(--spring), border-color .16s var(--ease), box-shadow .18s var(--ease);
 }
-
-.wheel::after{
-  content:'';position:absolute;inset:0;border-radius:50%;
-  background:radial-gradient(circle at 30% 25%,
-    rgba(255,255,255,.35) 0%,
-    rgba(255,255,255,0) 45%);
-  pointer-events:none;
-  mix-blend-mode:screen;
+html[data-theme="light"] .color-cell{
+  border-color:rgba(15,15,40,.14);
 }
-
-.wheel .cur{
-  position:absolute;
-  width:11px;height:11px;border-radius:50%;
-  background:#fff;
-  border:2px solid rgba(0,0,0,.55);
-  box-shadow:
-    0 0 0 2px rgba(255,255,255,.9),
-    0 0 10px var(--wc,#fff),
-    0 2px 6px rgba(0,0,0,.35);
-  transform:translate(-50%,-50%);
-  pointer-events:none;
+.color-cell:hover{
+  transform:scale(1.12);
+  z-index:2;
+  border-color:#ffffff;
+  box-shadow:0 0 10px var(--sw-col,#a855f7);
+}
+.color-cell.on{
   z-index:3;
-  transition:box-shadow .25s;
+  transform:scale(1.08);
+  border:1.5px solid #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.45) inset,
+    0 0 12px var(--sw-col,#a855f7);
+}
+.color-cell svg{
+  width:11px;
+  height:11px;
+  color:#ffffff;
+  opacity:0;
+  transform:scale(.5);
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.85));
+  pointer-events:none;
+  transition:opacity .15s var(--ease), transform .18s var(--spring);
+}
+.color-cell.on svg{
+  opacity:1;
+  transform:scale(1);
 }
 
 .extra-split{
@@ -2616,7 +2615,7 @@ html.browser-mode .search-input-wrap {
 html.browser-mode .search-input-wrap:focus-within {
   width: 200px;
 }
-html.browser-mode .wheel {
+html.browser-mode .color-grid-picker {
   touch-action: none;
 }
 html.browser-mode .mob-modal {
@@ -3095,15 +3094,20 @@ html.browser-mode .mob-modal {
     border-radius: 10px;
   }
   html.browser-mode .wheel-wrap {
-    padding: 6px 0;
+    padding: 4px 0 0;
   }
-  html.browser-mode .wheel {
-    width: 142px;
-    height: 142px;
+  html.browser-mode .color-grid-picker {
+    gap: 5px;
+    padding: 7px;
   }
-  html.browser-mode .wheel .cur {
-    width: 18px;
-    height: 18px;
+  html.browser-mode .color-cell {
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 5px;
+  }
+  html.browser-mode .color-cell svg {
+    width: 13px;
+    height: 13px;
   }
   html.browser-mode .extra-split .card.review-card {
     padding: 12px 14px;
@@ -3972,22 +3976,31 @@ function applyGlassEffect(enabled){
   }
 }
 
+// 30 discrete swatch hues arranged in 3 rows x 10 columns
+const COLOR_GRID_HUES = Array.from({ length: 30 }, (_, i) => i * 12);
+
 function syncWheel(){
-  const w = document.getElementById('wheel');
-  if(!w) return;
-  const deg = STATE.hue != null ? STATE.hue : 270;
-  const r = w.getBoundingClientRect();
-  const uw = w.offsetWidth || r.width;
-  const uh = w.offsetHeight || r.height;
-  if(r.width < 10 || uw < 10) return;
-  const cx = uw/2, cy = uh/2, rad = uw/2;
-  const ang = deg * Math.PI/180;
-  const px = cx + Math.cos(ang) * rad*0.72;
-  const py = cy + Math.sin(ang) * rad*0.72;
-  const c = w.querySelector('.cur');
-  if(c){ c.style.left = px + 'px'; c.style.top = py + 'px'; }
-  const col = `hsl(${deg} 100% 62%)`;
-  if(c) c.style.setProperty('--wc', col);
+  const grid = document.getElementById('wheel');
+  if(!grid) return;
+  const deg = normalizeHue(STATE.hue != null ? STATE.hue : 270);
+  const cells = grid.querySelectorAll('.color-cell[data-hue]');
+  if(!cells.length) return;
+  let bestCell = null;
+  let bestDiff = 999;
+  cells.forEach(cell => {
+    const h = Number(cell.dataset.hue);
+    const rawDiff = Math.abs(h - deg);
+    const diff = Math.min(rawDiff, 360 - rawDiff);
+    if(diff < bestDiff){
+      bestDiff = diff;
+      bestCell = cell;
+    }
+  });
+  cells.forEach(cell => {
+    const isActive = (cell === bestCell);
+    cell.classList.toggle('on', isActive);
+    cell.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
 }
 
 let bridgeConnected = false;
@@ -4629,7 +4642,9 @@ function vSettings(){
               <button type="button" class="wheel-auto-cb${STATE.autoColor ? ' on' : ''}" id="wheelAutoColorCb" title="Auto Random Color" aria-label="Auto Random Color" aria-pressed="${STATE.autoColor ? 'true' : 'false'}">${I.check}</button>
             </div>
             <div class="wheel-wrap">
-              <div class="wheel" id="wheel"><div class="cur" id="wc"></div></div>
+              <div class="color-grid-picker" id="wheel">
+                ${COLOR_GRID_HUES.map(h => `<button type="button" class="color-cell" data-hue="${h}" style="--sw-col:hsl(${h} 100% 56%);" title="Hue ${h}°" aria-label="Color ${h}°" aria-pressed="false">${I.check}</button>`).join('')}
+              </div>
             </div>
           </div>
 
@@ -5346,40 +5361,15 @@ bodyEl.addEventListener('pointerdown', e=>{
   e.preventDefault();
   isWheelDragging = true;
 
-  const r = w.getBoundingClientRect();
-  const uw = w.offsetWidth || r.width;
-  const uh = w.offsetHeight || r.height;
-  const scale = r.width / uw || 1;
-  const cx = uw/2, cy = uh/2, rad = uw/2;
-
   let lastColorSend = 0;
-  const move = e2 => {
-    const dx = (e2.clientX - r.left) / scale - cx;
-    const dy = (e2.clientY - r.top) / scale - cy;
-    const dist = Math.hypot(dx, dy);
-
-    let deg = Math.atan2(dy, dx) * 180/Math.PI;
-    if(deg < 0) deg += 360;
-
-    const maxR = rad * 0.72;
-    const angle = Math.atan2(dy, dx);
-    const cl = Math.min(dist, maxR);
-    const px = cx + Math.cos(angle) * cl;
-    const py = cy + Math.sin(angle) * cl;
-
-    const c = w.querySelector('.cur');
-    if(c){
-      c.style.left = px + 'px';
-      c.style.top  = py + 'px';
-    }
-
-    const col = `hsl(${deg} 100% 62%)`;
-    if(c) c.style.setProperty('--wc', col);
-
+  const selectCell = (cell, forceSend) => {
+    if(!cell) return;
+    const deg = normalizeHue(cell.dataset.hue);
     applyAccent(deg);
+    syncWheel();
 
     const now = Date.now();
-    if (now - lastColorSend > 40) {
+    if (forceSend || now - lastColorSend > 40) {
       lastColorSend = now;
       if (IS_WEBVIEW || !STATE.autoColor) {
         sendToHost({ action: 'saveColor', hue: Math.round(deg), persist: !STATE.autoColor, auto: !!STATE.autoColor });
@@ -5389,7 +5379,14 @@ bodyEl.addEventListener('pointerdown', e=>{
     }
   };
 
-  move(e);
+  const firstCell = e.target.closest('.color-cell[data-hue]');
+  if(firstCell) selectCell(firstCell, true);
+
+  const move = e2 => {
+    const el = document.elementFromPoint(e2.clientX, e2.clientY);
+    const cell = el ? el.closest('#wheel .color-cell[data-hue]') : null;
+    if(cell) selectCell(cell, false);
+  };
 
   const up = ()=>{
     isWheelDragging = false;
@@ -5898,7 +5895,7 @@ sendToHost({ action: 'ready' });
 document.addEventListener('mousedown', e => {
   if (!IS_WEBVIEW) return;
   if (e.button !== 0) return;
-  if (e.target.closest('#mobQrModal, #kbPickerModal, #body, #nav, button, input, textarea, select, .sw, .kb, .loc-btn, .snp-load, .theme-btn, .search-slot, .wheel, .wheel-auto-cb, .review-card, .review-submit-btn, a, .esp-line-row, .esp-checkbox, .snp-checkbox, [data-snp-load-check], [data-cam-load-check], .row, .aim-top, .cfg-row, .cfg-radio, .card, .snp-row, [data-esp-inject]')) {
+  if (e.target.closest('#mobQrModal, #kbPickerModal, #body, #nav, button, input, textarea, select, .sw, .kb, .loc-btn, .snp-load, .theme-btn, .search-slot, .wheel, .color-grid-picker, .color-cell, .wheel-auto-cb, .review-card, .review-submit-btn, a, .esp-line-row, .esp-checkbox, .snp-checkbox, [data-snp-load-check], [data-cam-load-check], .row, .aim-top, .cfg-row, .cfg-radio, .card, .snp-row, [data-esp-inject]')) {
     return;
   }
   sendToHost({ action: 'drag' });
