@@ -763,16 +763,36 @@ html[data-theme="light"] .aim-top .ar .kb.listening{background:var(--accent);col
   justify-content: flex-start;
 }
 .aim-top.mini {
-  padding: 7px 10px 9px; 
+  padding: 7px 9px 9px;
+  gap: 6px;
   margin-bottom: 0;
 }
 .aim-top.mini .al {
-  font-size: 10.5px;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.aim-top.mini .snp-left-wrap {
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.aim-top.mini .snp-checkbox {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex: 0 0 auto;
+}
+.aim-top.mini .snp-checkbox::after {
+  width: 7px;
+  height: 7px;
+}
+.aim-top.mini .ar {
+  gap: 6px;
 }
 .aim-top.mini .ar .kb {
-  padding: 2px 6px; 
-  font-size: 8.5px; 
-  min-width: 32px;
+  padding: 2px 5px;
+  font-size: 8.5px;
+  min-width: 30px;
 }
 
 /* New Aim Headers */
@@ -3599,6 +3619,7 @@ const STATE = {
   user: {},
   aimtime: '0',
   aiOverlay: false,
+  aimAuto: { 'aim-load': false, 'aim-neck': false, 'aim-chest': false },
   espDistanceDraw: 130,
   lootDistance: 150,
   espSubTab: 'esp',
@@ -4240,7 +4261,10 @@ function vAim(){
       <!-- Left Column: 3 buttons + Any Aimbot + Separator header -->
       <div class="aim-col left-col">
         <div class="aim-top mini" data-sw="aim-load">
-          <span class="al">Targets The Head</span>
+          <div class="snp-left-wrap">
+            <div class="snp-checkbox aim-auto-cb" data-aim-auto="aim-load" title="Auto Active On Next Match"></div>
+            <span class="al">Targets The Head</span>
+          </div>
           <div class="ar">
             <button class="kb" data-kb-key="aim:aim-load">—</button>
             <div class="sw"></div>
@@ -4248,7 +4272,10 @@ function vAim(){
         </div>
 
         <div class="aim-top mini" data-sw="aim-neck">
-          <span class="al">Targets The Neck</span>
+          <div class="snp-left-wrap">
+            <div class="snp-checkbox aim-auto-cb" data-aim-auto="aim-neck" title="Auto Active On Next Match"></div>
+            <span class="al">Targets The Neck</span>
+          </div>
           <div class="ar">
             <button class="kb" data-kb-key="aim:aim-neck">—</button>
             <div class="sw"></div>
@@ -4256,7 +4283,10 @@ function vAim(){
         </div>
 
         <div class="aim-top mini" data-sw="aim-chest">
-          <span class="al">Headshots When Dragging</span>
+          <div class="snp-left-wrap">
+            <div class="snp-checkbox aim-auto-cb" data-aim-auto="aim-chest" title="Auto Active On Next Match"></div>
+            <span class="al">Headshots When Dragging</span>
+          </div>
           <div class="ar">
             <button class="kb" data-kb-key="aim:aim-chest">—</button>
             <div class="sw"></div>
@@ -4899,6 +4929,9 @@ function restoreState(viewEl, viewId){
   if(viewId === 'aim'){
     const at = viewEl.querySelector('[data-t="aimtime"]');
     if(at && STATE.aimtime !== undefined) at.textContent = STATE.aimtime;
+    viewEl.querySelectorAll('.aim-auto-cb[data-aim-auto]').forEach(cb=>{
+      cb.classList.toggle('on', !!(STATE.aimAuto && STATE.aimAuto[cb.dataset.aimAuto]));
+    });
     const aiOverlayToggle = viewEl.querySelector('#aiOverlayToggle');
     if(aiOverlayToggle) aiOverlayToggle.classList.toggle('on', !!STATE.aiOverlay);
     if(STATE.aiStatus){
@@ -5066,6 +5099,21 @@ bodyEl.addEventListener('click', e=>{
   if (autoColorCb) {
     e.stopPropagation();
     setAutoColor(!STATE.autoColor, { notifyHost: true, logEvent: true });
+    return;
+  }
+
+  // Auto-Active per-match checkboxes for Head / Neck / Drag
+  const aimAutoCb = e.target.closest('.aim-auto-cb[data-aim-auto]');
+  if (aimAutoCb) {
+    e.stopPropagation();
+    e.preventDefault();
+    const aid = aimAutoCb.dataset.aimAuto;
+    const on = !aimAutoCb.classList.contains('on');
+    STATE.aimAuto[aid] = on;
+    aimAutoCb.classList.toggle('on', on);
+    sendToHost({ action: 'set-aim-auto', id: aid, on: on });
+    const lblMap = { 'aim-load': 'Targets The Head', 'aim-neck': 'Targets The Neck', 'aim-chest': 'Headshots When Dragging' };
+    log(`${on ? '☑ AUTO ACTIVE' : '☐ MANUAL MODE'} · ${lblMap[aid] || aid}`, '◈');
     return;
   }
 
@@ -6236,6 +6284,12 @@ window.handleHostMessage = function(d){
       if(d.toggles){
         Object.keys(d.toggles).forEach(k => applyToggleSynced(k, d.toggles[k]));
       }
+      if(d.aimAuto){
+        STATE.aimAuto = Object.assign({}, STATE.aimAuto, d.aimAuto);
+        bodyEl?.querySelectorAll('.aim-auto-cb[data-aim-auto]').forEach(cb=>{
+          cb.classList.toggle('on', !!STATE.aimAuto[cb.dataset.aimAuto]);
+        });
+      }
       if(d.kb){
         STATE.kb = Object.assign({}, d.kb);
         bodyEl?.querySelectorAll('.kb[data-kb-key]').forEach(chip => paintKb(chip));
@@ -6470,6 +6524,12 @@ window.handleHostMessage = function(d){
     if(d.action === 'aiOverlay'){
       STATE.aiOverlay = !!d.on;
       const cb = bodyEl ? bodyEl.querySelector('#aiOverlayToggle') : null;
+      if(cb) cb.classList.toggle('on', !!d.on);
+    }
+    if(d.action === 'aim-auto-sync' && d.id){
+      if(!STATE.aimAuto) STATE.aimAuto = {};
+      STATE.aimAuto[d.id] = !!d.on;
+      const cb = bodyEl ? bodyEl.querySelector(`.aim-auto-cb[data-aim-auto="${d.id}"]`) : null;
       if(cb) cb.classList.toggle('on', !!d.on);
     }
     if(d.action === 'aiStatusUpdate'){
