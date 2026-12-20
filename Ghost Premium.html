@@ -4607,20 +4607,267 @@ html[data-ui-theme="cobalt"][data-theme="light"] .utp-btn.on{color:#fff}
   html.browser-mode .utp-dot{width:8px;height:8px}
 }
 
+/* ═══ ORGANIZED SETTINGS TAB LAYOUT ═══ */
+.set-layout{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.set-theme-bar{
+  padding:7px 10px;
+  gap:6px;
+}
+.set-theme-bar .utp-grid{
+  display:grid;
+  grid-template-columns:repeat(5, minmax(0, 1fr));
+  gap:6px;
+}
+.set-theme-bar .utp-btn{
+  flex-direction:row;
+  gap:6px;
+  padding:6px 8px;
+  font-size:10px;
+}
+.set-mid-grid{
+  display:grid !important;
+  grid-template-columns:1fr 1fr !important;
+  gap:12px !important;
+  align-items:stretch !important;
+}
+.set-panel-col,
+.set-side-col{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.set-mid-grid .cfg-head{
+  margin:0 0 8px !important;
+}
+.set-row-list{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  flex:1;
+}
+.set-row-list .cfg-row,
+.set-row-list .aim-top.set-hide-row{
+  margin:0 !important;
+  padding:0 11px !important;
+  height:32px;
+  min-height:32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  border-radius:var(--r-sm, 7px);
+}
+.set-row-list .cfg-row .cl,
+.set-row-list .aim-top.set-hide-row .al{
+  font-family:'JetBrains Mono','IBM Plex Mono',monospace !important;
+  font-size:10.5px !important;
+  font-weight:500 !important;
+  letter-spacing:.01em !important;
+  color:var(--txt2);
+  line-height:1;
+}
+.set-row-list .cfg-row.on .cl,
+.set-row-list .aim-top.set-hide-row.on .al{
+  color:var(--hi) !important;
+}
+.set-row-list .aim-top.set-hide-row .ar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:0 0 auto;
+}
+.set-row-list .aim-top.set-hide-row .kb{
+  height:20px;
+  min-width:26px;
+  padding:0 6px;
+  font-size:9px;
+}
+.set-side-stack{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:1;
+  min-width:0;
+}
+.set-color-card{
+  padding:9px 10px !important;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  flex:1;
+  justify-content:space-between;
+}
+.set-color-card .card-head{
+  margin-bottom:0 !important;
+  padding-bottom:0 !important;
+}
+.set-color-card .card-head h4{
+  font-size:9.5px;
+  letter-spacing:.12em;
+}
+.set-color-card .wheel-wrap{
+  padding:0;
+}
+.set-color-card .color-grid-picker{
+  gap:3.5px;
+  padding:5px;
+}
+.set-color-card .color-cell{
+  height:18px;
+}
+.set-mob-card{
+  padding:9px 10px !important;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+}
+.set-mob-card .mob-top{
+  padding-bottom:7px;
+  border-bottom:1px solid var(--line);
+}
+.set-mob-card .mob-top .row{
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  min-height:auto !important;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  cursor:pointer;
+}
+.set-mob-card .mob-top .rl b{
+  font-size:11px;
+  font-weight:600;
+  color:var(--hi);
+  display:block;
+}
+.set-mob-card .mob-top .rl small{
+  font-family:'JetBrains Mono','IBM Plex Mono',monospace;
+  font-size:8px;
+  letter-spacing:.12em;
+  color:var(--txt3);
+  margin-top:2px;
+  display:block;
+}
+.set-mob-card .mob-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.set-mob-card .mob-actions .btn{
+  height:28px;
+  flex:1;
+  font-size:10px;
+}
+.set-mob-card .mob-actions .mob-qr-chip{
+  flex:0 0 auto;
+  padding:0 12px;
+}
+.set-review-bar{
+  padding:8px 10px !important;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.set-review-bar .review-head{
+  margin-bottom:0 !important;
+}
+.set-review-row{
+  display:flex;
+  align-items:stretch;
+  gap:8px;
+}
+.set-review-row .review-textarea{
+  flex:1;
+  min-width:0;
+  height:30px !important;
+  min-height:30px !important;
+  max-height:30px !important;
+  margin-bottom:0 !important;
+  padding:6px 10px !important;
+  line-height:1.25;
+}
+.set-review-row .review-submit-btn{
+  flex:0 0 auto;
+  width:108px !important;
+  height:30px !important;
+  padding:0 12px !important;
+}
+/* Harmonize border radius across Tactical/Solaris/Cobalt themes */
+html[data-ui-theme="tactical"] .set-row-list .cfg-row,
+html[data-ui-theme="tactical"] .set-row-list .aim-top.set-hide-row,
+html[data-ui-theme="tactical"] .set-theme-bar{border-radius:2px !important}
+html[data-ui-theme="solaris"] .set-row-list .cfg-row,
+html[data-ui-theme="solaris"] .set-row-list .aim-top.set-hide-row,
+html[data-ui-theme="solaris"] .set-color-card,
+html[data-ui-theme="solaris"] .set-mob-card,
+html[data-ui-theme="solaris"] .set-review-bar{border-radius:10px}
+html[data-ui-theme="cobalt"] .set-row-list .cfg-row,
+html[data-ui-theme="cobalt"] .set-row-list .aim-top.set-hide-row{border-radius:9px}
+html[data-ui-theme="cobalt"] .set-color-card,
+html[data-ui-theme="cobalt"] .set-mob-card,
+html[data-ui-theme="cobalt"] .set-review-bar{border-radius:10px}
+/* Mobile stack cleanly — UI Theme still strictly 1 single line */
+@media (max-width: 768px){
+  html.browser-mode .set-layout{gap:12px}
+  html.browser-mode .set-theme-bar .utp-grid{
+    grid-template-columns:repeat(5, minmax(0, 1fr));
+    gap:4px;
+  }
+  html.browser-mode .set-theme-bar .utp-btn{
+    flex-direction:column;
+    gap:3px;
+    padding:7px 2px;
+    font-size:9px;
+  }
+  html.browser-mode .set-mid-grid{
+    grid-template-columns:1fr !important;
+    gap:14px !important;
+  }
+  html.browser-mode .set-row-list .cfg-row,
+  html.browser-mode .set-row-list .aim-top.set-hide-row{
+    height:42px;
+    min-height:42px;
+    padding:0 13px !important;
+  }
+  html.browser-mode .set-color-card .color-cell{height:24px}
+  html.browser-mode .set-mob-card .mob-actions .btn{height:36px;font-size:11.5px}
+  html.browser-mode .set-review-row{flex-direction:column}
+  html.browser-mode .set-review-row .review-textarea{height:48px !important;min-height:48px !important;max-height:70px !important}
+  html.browser-mode .set-review-row .review-submit-btn{width:100% !important;height:36px !important}
+}
+
 /* ═══ ZERO-LAG PERFORMANCE OPTIMIZATION LAYER ═══ */
 /* 1. Kill expensive continuous backdrop blur & mask compositing */
 *,*::before,*::after{
   backdrop-filter:none !important;
   -webkit-backdrop-filter:none !important;
 }
-.shell::before{
-  -webkit-mask:none !important;
-  mask:none !important;
-}
+/* Restore signature outer border rim & ambient glow (static single elements, zero lag) */
 html[data-ui-theme="original"] .shell::before,
-html[data-ui-theme="original"] .shell::after,
 html[data-ui-theme="crimson"] .shell::before{
-  display:none !important;
+  display:block !important;
+  z-index:200;
+  pointer-events:none;
+}
+html[data-ui-theme="original"] .shell::before{
+  opacity:.85;
+  background:linear-gradient(135deg,
+    rgba(var(--ov),.14),
+    color-mix(in srgb,var(--accent) 18%,transparent) 26%,
+    color-mix(in srgb,var(--accent) 12%,transparent) 70%,
+    var(--accent) 100%);
+}
+html[data-ui-theme="original"] .shell::after{
+  display:block !important;
+  opacity:.09;
 }
 /* 2. Kill always-on CPU/GPU-draining idle infinite animations */
 .brand b{
@@ -4677,7 +4924,23 @@ html[data-ui-theme="cobalt"] .brand b{
 .shell{
   animation:none !important;
   transition:opacity .16s ease,border-color .16s ease,background-color .16s ease !important;
-  box-shadow:var(--shell-shadow) !important;
+  box-shadow:
+    var(--shell-shadow),
+    0 0 65px -16px var(--accent),
+    0 0 28px -8px color-mix(in srgb,var(--accent) 48%,transparent),
+    0 1px 0 rgba(var(--ov),.05) inset !important;
+}
+html[data-ui-theme="original"] .shell{
+  border-color:color-mix(in srgb,var(--accent) 26%,var(--line2));
+}
+@media (max-width: 768px){
+  html.browser-mode .shell{
+    box-shadow:none !important;
+  }
+  html.browser-mode .shell::before,
+  html.browser-mode .shell::after{
+    display:none !important;
+  }
 }
 .view.on > *{
   animation:none !important;
@@ -4758,7 +5021,9 @@ html:not(.browser-mode) body{
 html:not(.browser-mode) .shell{
   border-radius:0 !important;
   border:0 !important;
-  box-shadow:inset 0 0 0 1px var(--line2) !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb,var(--accent) 28%,var(--line2)),
+    inset 0 0 28px -18px var(--accent) !important;
 }
 html:not(.browser-mode) .shell::before,
 html:not(.browser-mode) .shell::after{
@@ -6189,77 +6454,82 @@ function renderLootItemsGrid(){
 
 function vSettings(){
   return `
-    <div class="cfg-grid">
-      <div class="cfg-col">
-        <div class="cfg-head"><span>PANEL OPTIONS</span></div>
-        <div class="cfg-row on" data-sw="RPC"><span class="cl">Discord RPC</span><div class="sw on"></div></div>
-        <div class="cfg-row" data-sw="Overlay"><span class="cl">Overlay OF ON</span><div class="sw"></div></div>
-       
-        <div class="aim-top" data-sw="panel-hide">
-        <span class="al">Hide Panel</span>
-        <div class="ar">
-        <button class="kb" data-kb-key="aim:panel-hide">—</button>
-        <div class="sw"></div>
-       </div>
-     </div>
-       
-        <div class="cfg-row" data-sw="MuteSound"><span class="cl">Mute Sound</span><div class="sw"></div></div>
-        <div class="cfg-row" data-sw="StreamMode"><span class="cl">Stream Mod</span><div class="sw"></div></div>
-        <div class="cfg-row" data-sw="Animation"><span class="cl">Animation OF</span><div class="sw"></div></div>
-        <div class="ui-theme-picker" id="uiThemePicker" role="radiogroup" aria-label="UI Theme">
-          <div class="utp-head">
-            <span class="utp-label">UI Theme</span>
-            <span class="utp-current" id="uiThemeCurrent">Original</span>
+    <div class="set-layout">
+      <div class="ui-theme-picker set-theme-bar" id="uiThemePicker" role="radiogroup" aria-label="UI Theme">
+        <div class="utp-head">
+          <span class="utp-label">UI Theme</span>
+          <span class="utp-current" id="uiThemeCurrent">Original</span>
+        </div>
+        <div class="utp-grid">
+          <button type="button" class="utp-btn" role="radio" aria-checked="false" data-ui-theme-btn="original" title="Original (Obsidian Violet)"><span class="utp-dot" style="background:#a855f7"></span><span class="utp-name">Original</span></button>
+          <button type="button" class="utp-btn" role="radio" aria-checked="false" data-ui-theme-btn="tactical" title="Tactical"><span class="utp-dot" style="background:#f59e0b"></span><span class="utp-name">Tactical</span></button>
+          <button type="button" class="utp-btn" role="radio" aria-checked="false" data-ui-theme-btn="solaris" title="Solaris"><span class="utp-dot" style="background:#ea580c"></span><span class="utp-name">Solaris</span></button>
+          <button type="button" class="utp-btn" role="radio" aria-checked="false" data-ui-theme-btn="crimson" title="Crimson"><span class="utp-dot" style="background:#e11d48"></span><span class="utp-name">Crimson</span></button>
+          <button type="button" class="utp-btn" role="radio" aria-checked="false" data-ui-theme-btn="cobalt" title="Cobalt"><span class="utp-dot" style="background:#2563eb"></span><span class="utp-name">Cobalt</span></button>
+        </div>
+      </div>
+
+      <div class="cfg-grid set-mid-grid">
+        <div class="cfg-col set-panel-col">
+          <div class="cfg-head"><span>PANEL CONTROLS</span></div>
+          <div class="set-row-list">
+            <div class="cfg-row on" data-sw="RPC"><span class="cl">Discord RPC</span><div class="sw on"></div></div>
+            <div class="cfg-row" data-sw="Overlay"><span class="cl">Overlay OF ON</span><div class="sw"></div></div>
+            <div class="aim-top set-hide-row" data-sw="panel-hide">
+              <span class="al">Hide Panel</span>
+              <div class="ar">
+                <button class="kb" data-kb-key="aim:panel-hide">—</button>
+                <div class="sw"></div>
+              </div>
+            </div>
+            <div class="cfg-row" data-sw="StreamMode"><span class="cl">Stream Mod</span><div class="sw"></div></div>
+            <div class="cfg-row" data-sw="MuteSound"><span class="cl">Mute Sound</span><div class="sw"></div></div>
+            <div class="cfg-row" data-sw="Animation"><span class="cl">Animation OF</span><div class="sw"></div></div>
           </div>
-          <div class="utp-grid">
-            <button type="button" class="utp-btn" role="radio" aria-checked="false" data-ui-theme-btn="original" title="Original (Obsidian Violet)"><span class="utp-dot" style="background:#a855f7"></span><span class="utp-name">Original</span></button>
-            <button type="button" class="utp-btn" role="radio" aria-checked="false" data-ui-theme-btn="tactical" title="Tactical"><span class="utp-dot" style="background:#f59e0b"></span><span class="utp-name">Tactical</span></button>
-            <button type="button" class="utp-btn" role="radio" aria-checked="false" data-ui-theme-btn="solaris" title="Solaris"><span class="utp-dot" style="background:#ea580c"></span><span class="utp-name">Solaris</span></button>
-            <button type="button" class="utp-btn" role="radio" aria-checked="false" data-ui-theme-btn="crimson" title="Crimson"><span class="utp-dot" style="background:#e11d48"></span><span class="utp-name">Crimson</span></button>
-            <button type="button" class="utp-btn" role="radio" aria-checked="false" data-ui-theme-btn="cobalt" title="Cobalt"><span class="utp-dot" style="background:#2563eb"></span><span class="utp-name">Cobalt</span></button>
+        </div>
+
+        <div class="cfg-col set-side-col">
+          <div class="cfg-head"><span>COLOR &amp; MOBILE</span></div>
+          <div class="set-side-stack">
+            <div class="card set-color-card">
+              <div class="card-head">
+                <h4>${I.spark} ACCENT COLOR</h4>
+                <button type="button" class="wheel-auto-cb${STATE.autoColor ? ' on' : ''}" id="wheelAutoColorCb" title="Auto Random Color" aria-label="Auto Random Color" aria-pressed="${STATE.autoColor ? 'true' : 'false'}">${I.check}</button>
+              </div>
+              <div class="wheel-wrap">
+                <div class="color-grid-picker" id="wheel">
+                  ${COLOR_GRID_HUES.map(h => `<button type="button" class="color-cell" data-hue="${h}" style="--sw-col:hsl(${h} 100% 56%);" title="Hue ${h}°" aria-label="Color ${h}°" aria-pressed="false">${I.check}</button>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="card mob-card set-mob-card">
+              <div class="mob-top">
+                <div class="row" data-sw="mob">
+                  <div class="rl"><b>Mobile Control</b><small id="mobSubTxt">TOUCH BRIDGE</small></div>
+                  <div class="sw"></div>
+                </div>
+              </div>
+              <div class="mob-actions">
+                <button class="btn" type="button" data-mob-setup>${I.cpu} Setup Mobile</button>
+                <button class="btn mob-qr-chip" type="button" data-mob-qr style="display:${STATE.mobileBridge && STATE.mobileBridge.enabled ? 'inline-flex' : 'none'}" title="Show QR Code">QR</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="cfg-col">
-        <div class="cfg-head"><span>OVERLAY</span></div>
-        <div class="extra-split" style="grid-template-columns: 1fr; gap: 6px;">
-          <div class="card mob-card">
-            <div class="mob-top">
-              <div class="row" data-sw="mob">
-                <div class="rl"><b>Mobile Control</b><small id="mobSubTxt">TOUCH BRIDGE</small></div>
-                <div class="sw"></div>
-              </div>
-            </div>
-            <div class="mob-actions">
-              <button class="btn" type="button" data-mob-setup>${I.cpu} Setup Mobile</button>
-              <button class="btn mob-qr-chip" type="button" data-mob-qr style="display:${STATE.mobileBridge && STATE.mobileBridge.enabled ? 'inline-flex' : 'none'}" title="Show QR Code">QR</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-head">
-              <h4>${I.spark} CROSSHAIR COLOR</h4>
-              <button type="button" class="wheel-auto-cb${STATE.autoColor ? ' on' : ''}" id="wheelAutoColorCb" title="Auto Random Color" aria-label="Auto Random Color" aria-pressed="${STATE.autoColor ? 'true' : 'false'}">${I.check}</button>
-            </div>
-            <div class="wheel-wrap">
-              <div class="color-grid-picker" id="wheel">
-                ${COLOR_GRID_HUES.map(h => `<button type="button" class="color-cell" data-hue="${h}" style="--sw-col:hsl(${h} 100% 56%);" title="Hue ${h}°" aria-label="Color ${h}°" aria-pressed="false">${I.check}</button>`).join('')}
-              </div>
-            </div>
-          </div>
-
-          <div class="card review-card">
-            <div class="review-head">
-              ${I.pencil}
-              <span>WRITE YOUR REVIEW</span>
-            </div>
-            <textarea class="review-textarea" id="reviewInput" rows="2" maxlength="500" placeholder="Tell us what you think about our panel...">${escapeHtml(STATE.reviewDraft || '')}</textarea>
-            <button type="button" class="review-submit-btn" id="reviewSubmitBtn">
-              ${I.send}
-              <span>SUBMIT REVIEW</span>
-            </button>
-          </div>
+      <div class="card review-card set-review-bar">
+        <div class="review-head">
+          ${I.pencil}
+          <span>WRITE YOUR REVIEW</span>
+        </div>
+        <div class="set-review-row">
+          <textarea class="review-textarea" id="reviewInput" rows="1" maxlength="500" placeholder="Tell us what you think about our panel...">${escapeHtml(STATE.reviewDraft || '')}</textarea>
+          <button type="button" class="review-submit-btn" id="reviewSubmitBtn">
+            ${I.send}
+            <span>SUBMIT</span>
+          </button>
         </div>
       </div>
     </div>
