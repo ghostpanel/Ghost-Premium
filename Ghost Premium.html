@@ -5199,6 +5199,76 @@ html[data-ui-theme="solaris"] body.no-anim .nav-item.on .ic svg{
 html[data-ui-theme="solaris"] body.no-anim .nav-item.on .ic::before{
   opacity:1 !important;
 }
+
+/* ═══ 2-SECOND 16-SHARD THEME SHATTER & REASSEMBLE (DEAD-CENTER IN ALL MODES) ═══ */
+html.theme-shattering[data-ui-theme]:not(.browser-mode),
+html.theme-shattering[data-ui-theme]:not(.browser-mode) body{
+  background:radial-gradient(circle at 50% 50%, color-mix(in srgb,var(--accent) 14%, #05050a) 0%, #020205 74%) !important;
+}
+html.theme-shattering[data-ui-theme][data-theme="light"]:not(.browser-mode),
+html.theme-shattering[data-ui-theme][data-theme="light"]:not(.browser-mode) body{
+  background:radial-gradient(circle at 50% 50%, color-mix(in srgb,var(--accent) 10%, #e7ebf3) 0%, #cdd5e3 76%) !important;
+}
+.shatter-stage{
+  position:fixed;
+  margin:0;
+  padding:0;
+  overflow:visible;
+  pointer-events:none;
+  z-index:999990;
+  transform-origin:center center;
+  perspective:900px;
+}
+.shatter-shard{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  isolation:isolate;
+  pointer-events:none;
+  backface-visibility:hidden;
+  will-change:transform, opacity;
+}
+html body .shatter-stage > .shatter-shard > .shell.shatter-clone{
+  position:absolute !important;
+  top:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  left:0 !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  margin:0 !important;
+  transform:none !important;
+  animation:none !important;
+  transition:none !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  pointer-events:none !important;
+}
+html body .shatter-stage > .shatter-shard > .shell.shatter-clone *,
+html body .shatter-stage > .shatter-shard > .shell.shatter-clone *::before,
+html body .shatter-stage > .shatter-shard > .shell.shatter-clone *::after{
+  animation:none !important;
+  transition:none !important;
+}
+.shatter-edge-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:999;
+}
+.shatter-edge-poly{
+  fill:none;
+  stroke:color-mix(in srgb, var(--accent) 78%, #ffffff);
+  stroke-width:1.35;
+  vector-effect:non-scaling-stroke;
+}
 </style>
 </head>
 <body>
@@ -5553,7 +5623,7 @@ const STATE = {
   snpDelay: {},
   snpLoad: {},
   hue: 270,
-  uiTheme: 'original',
+  uiTheme: (document.documentElement.getAttribute('data-ui-theme') || 'original'),
   customHue: false,
   autoColor: false,
   reviewDraft: '',
@@ -6028,12 +6098,12 @@ function syncUiThemePicker(container){
     if(!btn) return;
     e.stopPropagation();
     const nextTheme = btn.dataset.uiThemeBtn;
+    setUiThemeMenuOpen(false);
     if(nextTheme && nextTheme !== STATE.uiTheme){
-      applyUiTheme(nextTheme, { applyDefaults: false, persist: true, notifyHost: true, logEvent: true });
+      switchUiThemeWithShatter(nextTheme, { applyDefaults: false, persist: true, notifyHost: true, logEvent: true });
     } else if(nextTheme){
       applyUiTheme(nextTheme, { applyDefaults: false, persist: true, notifyHost: false, logEvent: false });
     }
-    setUiThemeMenuOpen(false);
   });
   document.addEventListener('click', (e) => {
     if(!wrap.classList.contains('open')) return;
@@ -6043,6 +6113,311 @@ function syncUiThemePicker(container){
     if(e.key === 'Escape' && wrap.classList.contains('open')) setUiThemeMenuOpen(false);
   });
 })();
+
+const SHATTER_MESH = [
+  [[0,0],   [22,0],  [54,0],  [78,0],  [100,0]],
+  [[0,27],  [29,18], [47,30], [79,20], [100,25]],
+  [[0,52],  [18,57], [53,45], [72,58], [100,53]],
+  [[0,79],  [30,70], [46,83], [82,73], [100,77]],
+  [[0,100], [25,100],[50,100],[76,100],[100,100]]
+];
+const SHATTER_SHARDS = (() => {
+  const list = [];
+  const seeds = [
+    [-22, 0.08, 0,  1.15], [16, -0.14, 24, 1.05], [-19, 0.16, 18, 1.12], [28, -0.09, 10, 1.18],
+    [32, -0.18, 35, 1.04], [-26, 0.22, 65, 0.90], [24, -0.24, 52, 0.92], [-34, 0.11, 28, 1.08],
+    [-29, 0.15, 32, 1.06], [21, -0.21, 72, 0.88], [-31, 0.19, 58, 0.94], [25, -0.13, 22, 1.10],
+    [35, -0.11, 14, 1.16], [-24, 0.17, 42, 1.02], [27, -0.15, 30, 1.06], [-30, 0.12, 8,  1.20]
+  ];
+  for(let r = 0; r < 4; r++){
+    for(let c = 0; c < 4; c++){
+      const p0 = SHATTER_MESH[r][c];
+      const p1 = SHATTER_MESH[r][c + 1];
+      const p2 = SHATTER_MESH[r + 1][c + 1];
+      const p3 = SHATTER_MESH[r + 1][c];
+      const pts = [p0, p1, p2, p3];
+      const cx = (p0[0] + p1[0] + p2[0] + p3[0]) / 4;
+      const cy = (p0[1] + p1[1] + p2[1] + p3[1]) / 4;
+      const dx = cx - 50;
+      const dy = cy - 50;
+      const dist = Math.hypot(dx, dy) || 1;
+      const nx = dx / dist;
+      const ny = dy / dist;
+      const i = r * 4 + c;
+      const [rotDeg, twist, delay, reach] = seeds[i];
+      const cosT = Math.cos(twist), sinT = Math.sin(twist);
+      const vx = nx * cosT - ny * sinT;
+      const vy = nx * sinT + ny * cosT;
+      list.push({
+        clip: `polygon(${pts.map(p => `${p[0]}% ${p[1]}%`).join(',')})`,
+        svgPts: pts.map(p => `${p[0]},${p[1]}`).join(' '),
+        cx, cy, nx, ny, vx, vy,
+        rotDeg,
+        rotX: (i % 2 === 0 ? 1 : -1) * (10 + (i % 4) * 3),
+        rotY: (i % 3 === 0 ? -1 : 1) * (10 + ((i + 1) % 4) * 3),
+        scale: 0.60 + (i % 4) * 0.055,
+        delay,
+        reach
+      });
+    }
+  }
+  return list;
+})();
+
+let _shatterRun = null;
+
+function measureShellCenterStage(stage){
+  if(!shellEl || !stage) return null;
+  const wasHidden = shellEl.style.visibility === 'hidden';
+  if(!wasHidden && typeof fitShellToViewport === 'function' && !IS_WEBVIEW){
+    // Ensure live transform is fresh before measuring
+    const vw = Math.min(window.innerWidth || 9999, document.documentElement.clientWidth || 9999);
+    if(vw > 768 && !shellEl.style.transform) fitShellToViewport();
+  }
+  const rect = shellEl.getBoundingClientRect();
+  const w0 = Math.max(1, shellEl.offsetWidth || rect.width);
+  const h0 = Math.max(1, shellEl.offsetHeight || rect.height);
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const sx = rect.width / w0;
+  const sy = rect.height / h0;
+  stage.style.left = `${cx.toFixed(2)}px`;
+  stage.style.top = `${cy.toFixed(2)}px`;
+  stage.style.width = `${w0}px`;
+  stage.style.height = `${h0}px`;
+  stage.style.transform = `translate(-50%, -50%) scale(${sx.toFixed(5)}, ${sy.toFixed(5)})`;
+  return { w0, h0, cx, cy, sx, sy };
+}
+
+function captureShellVisualSnapshot(){
+  const clone = shellEl.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.removeAttribute('style');
+  clone.classList.add('shatter-clone');
+  clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  clone.querySelectorAll('.ui-theme-wrap.open').forEach(el => el.classList.remove('open'));
+  const origInputs = shellEl.querySelectorAll('input, textarea, select');
+  const cloneInputs = clone.querySelectorAll('input, textarea, select');
+  for(let i = 0; i < origInputs.length && i < cloneInputs.length; i++){
+    if(origInputs[i].type === 'checkbox' || origInputs[i].type === 'radio'){
+      cloneInputs[i].checked = origInputs[i].checked;
+    } else {
+      cloneInputs[i].value = origInputs[i].value;
+      if(origInputs[i].tagName === 'TEXTAREA') cloneInputs[i].textContent = origInputs[i].value;
+    }
+  }
+  const srcBody = shellEl.querySelector('.body');
+  const srcFeed = shellEl.querySelector('.feed');
+  return {
+    template: clone,
+    bodyTop: srcBody ? srcBody.scrollTop : 0,
+    feedTop: srcFeed ? srcFeed.scrollTop : 0
+  };
+}
+
+function mountShatterShards(stage, snapshot){
+  stage.textContent = '';
+  const frag = document.createDocumentFragment();
+  const shardEls = [];
+  const edgeEls = [];
+  const syncedScrolls = [];
+  for(let i = 0; i < SHATTER_SHARDS.length; i++){
+    const s = SHATTER_SHARDS[i];
+    const shard = document.createElement('div');
+    shard.className = 'shatter-shard';
+    shard.style.clipPath = s.clip;
+    shard.style.transformOrigin = `${s.cx.toFixed(2)}% ${s.cy.toFixed(2)}%`;
+
+    const copy = snapshot.template.cloneNode(true);
+    shard.appendChild(copy);
+    if(snapshot.bodyTop){
+      const b = copy.querySelector('.body');
+      if(b) syncedScrolls.push([b, snapshot.bodyTop]);
+    }
+    if(snapshot.feedTop){
+      const f = copy.querySelector('.feed');
+      if(f) syncedScrolls.push([f, snapshot.feedTop]);
+    }
+
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'shatter-edge-svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    poly.setAttribute('class', 'shatter-edge-poly');
+    poly.setAttribute('points', s.svgPts);
+    svg.appendChild(poly);
+    svg.style.opacity = '0';
+    shard.appendChild(svg);
+
+    frag.appendChild(shard);
+    shardEls.push(shard);
+    edgeEls.push(svg);
+  }
+  stage.appendChild(frag);
+  for(let i = 0; i < syncedScrolls.length; i++){
+    syncedScrolls[i][0].scrollTop = syncedScrolls[i][1];
+  }
+  return { shardEls, edgeEls };
+}
+
+function abortThemeShatter(){
+  if(!_shatterRun) return;
+  const run = _shatterRun;
+  _shatterRun = null;
+  run.cancelled = true;
+  if(run.tMid) clearTimeout(run.tMid);
+  if(run.tEnd) clearTimeout(run.tEnd);
+  if(run.onResize) window.removeEventListener('resize', run.onResize);
+  if(run.anims){
+    run.anims.forEach(a => { try{ a.cancel(); }catch(e){} });
+  }
+  if(run.stage && run.stage.parentNode) run.stage.parentNode.removeChild(run.stage);
+  rootEl.classList.remove('theme-shattering');
+  if(shellEl){
+    shellEl.style.visibility = '';
+    shellEl.style.pointerEvents = '';
+  }
+}
+
+function switchUiThemeWithShatter(id, opts){
+  const o = opts || {};
+  if(document.body.classList.contains('no-anim') || !shellEl || !shellEl.animate){
+    abortThemeShatter();
+    applyUiTheme(id, o);
+    return;
+  }
+  abortThemeShatter();
+
+  const meta = getUiThemeMeta(id);
+  const stage = document.createElement('div');
+  stage.id = 'themeShatterStage';
+  stage.className = 'shatter-stage';
+  document.body.appendChild(stage);
+
+  const metrics = measureShellCenterStage(stage);
+  if(!metrics){
+    stage.remove();
+    applyUiTheme(id, o);
+    return;
+  }
+
+  const run = {
+    stage,
+    cancelled: false,
+    anims: [],
+    tMid: 0,
+    tEnd: 0,
+    onResize: () => measureShellCenterStage(stage)
+  };
+  _shatterRun = run;
+  window.addEventListener('resize', run.onResize);
+
+  const snap1 = captureShellVisualSnapshot();
+  const { shardEls: shards1, edgeEls: edges1 } = mountShatterShards(stage, snap1);
+  void stage.offsetWidth;
+
+  rootEl.classList.add('theme-shattering');
+  shellEl.style.visibility = 'hidden';
+  shellEl.style.pointerEvents = 'none';
+
+  const baseSpread = Math.max(125, Math.min(metrics.w0, metrics.h0) * 0.44);
+  for(let i = 0; i < SHATTER_SHARDS.length; i++){
+    const s = SHATTER_SHARDS[i];
+    const distPx = baseSpread * s.reach;
+    const tx = (s.vx * distPx).toFixed(1);
+    const ty = (s.vy * distPx).toFixed(1);
+    const dur = Math.max(600, 1000 - s.delay);
+    const a1 = shards1[i].animate([
+      { offset: 0,    transform: 'translate3d(0px,0px,0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1)', opacity: 1 },
+      { offset: 0.14, transform: `translate3d(${(s.nx*7).toFixed(1)}px,${(s.ny*7).toFixed(1)}px,0px) rotateZ(${(s.rotDeg*0.1).toFixed(1)}deg) scale(0.985)`, opacity: 1 },
+      { offset: 1,    transform: `translate3d(${tx}px,${ty}px,0px) rotateX(${s.rotX}deg) rotateY(${s.rotY}deg) rotateZ(${s.rotDeg}deg) scale(${s.scale.toFixed(3)})`, opacity: 0 }
+    ], {
+      duration: dur,
+      delay: s.delay,
+      easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      fill: 'forwards'
+    });
+    const e1 = edges1[i].animate([
+      { offset: 0,    opacity: 0 },
+      { offset: 0.12, opacity: 0.90 },
+      { offset: 0.60, opacity: 0.45 },
+      { offset: 1,    opacity: 0 }
+    ], {
+      duration: dur,
+      delay: s.delay,
+      easing: 'ease-out',
+      fill: 'forwards'
+    });
+    run.anims.push(a1, e1);
+  }
+
+  run.tMid = setTimeout(() => {
+    if(run.cancelled || _shatterRun !== run) return;
+    run.anims.forEach(a => { try{ a.cancel(); }catch(e){} });
+    run.anims = [];
+
+    applyUiTheme(meta.id, o);
+    void shellEl.offsetHeight;
+    const metrics2 = measureShellCenterStage(stage) || metrics;
+    const snap2 = captureShellVisualSnapshot();
+    const { shardEls: shards2, edgeEls: edges2 } = mountShatterShards(stage, snap2);
+    void stage.offsetWidth;
+
+    const spread2 = Math.max(125, Math.min(metrics2.w0, metrics2.h0) * 0.44);
+    for(let i = 0; i < SHATTER_SHARDS.length; i++){
+      const s = SHATTER_SHARDS[i];
+      const delay2 = Math.max(0, Math.round((75 - s.delay) * 0.6));
+      const dur2 = Math.max(600, 1000 - delay2);
+      const dist2 = spread2 * (s.reach * 0.96);
+      const altAngle = (i % 2 === 0 ? 0.22 : -0.22);
+      const ca = Math.cos(altAngle), sa = Math.sin(altAngle);
+      const rxv = s.vx * ca - s.vy * sa;
+      const ryv = s.vx * sa + s.vy * ca;
+      const tx2 = (rxv * dist2).toFixed(1);
+      const ty2 = (ryv * dist2).toFixed(1);
+      const rot2 = (-s.rotDeg * 0.92).toFixed(1);
+      const a2 = shards2[i].animate([
+        { offset: 0,    transform: `translate3d(${tx2}px,${ty2}px,0px) rotateX(${(-s.rotX).toFixed(1)}deg) rotateY(${(-s.rotY).toFixed(1)}deg) rotateZ(${rot2}deg) scale(${s.scale.toFixed(3)})`, opacity: 0 },
+        { offset: 0.26, opacity: 0.92 },
+        { offset: 0.88, transform: `translate3d(${(-s.nx*2).toFixed(1)}px,${(-s.ny*2).toFixed(1)}px,0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.003)`, opacity: 1 },
+        { offset: 1,    transform: 'translate3d(0px,0px,0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1)', opacity: 1 }
+      ], {
+        duration: dur2,
+        delay: delay2,
+        easing: 'cubic-bezier(0.28, 0.84, 0.42, 1)',
+        fill: 'forwards'
+      });
+      const e2 = edges2[i].animate([
+        { offset: 0,    opacity: 0.25 },
+        { offset: 0.80, opacity: 0.80 },
+        { offset: 1,    opacity: 0 }
+      ], {
+        duration: dur2,
+        delay: delay2,
+        easing: 'ease-out',
+        fill: 'forwards'
+      });
+      run.anims.push(a2, e2);
+    }
+
+    run.tEnd = setTimeout(() => {
+      if(run.cancelled || _shatterRun !== run) return;
+      _shatterRun = null;
+      window.removeEventListener('resize', run.onResize);
+      shellEl.style.visibility = '';
+      shellEl.style.pointerEvents = '';
+      rootEl.classList.remove('theme-shattering');
+      if(typeof fitShellToViewport === 'function' && !IS_WEBVIEW) fitShellToViewport();
+      if(typeof centerActiveNavTab === 'function') centerActiveNavTab(true);
+      syncWheel();
+      requestAnimationFrame(() => {
+        run.anims.forEach(a => { try{ a.cancel(); }catch(e){} });
+        if(stage.parentNode) stage.parentNode.removeChild(stage);
+      });
+    }, 1000);
+  }, 1000);
+}
 function applyUiTheme(id, opts){
   const o = opts || {};
   const meta = getUiThemeMeta(id);
@@ -7119,6 +7494,7 @@ bodyEl.addEventListener('click', e=>{
   const initUiTheme = rootEl.getAttribute('data-ui-theme') || localStorage.getItem('ghost_ui_theme') || 'original';
   applyUiTheme(initUiTheme, { applyDefaults: false, persist: false, notifyHost: false, logEvent: false });
 } catch (e) {}
+syncUiThemePicker(document);
 selectTab('aim');
     setTimeout(() => {
       requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -7366,7 +7742,7 @@ selectTab('aim');
     e.stopPropagation();
     const nextTheme = uiThemeBtn.dataset.uiThemeBtn;
     if(nextTheme && nextTheme !== STATE.uiTheme){
-      applyUiTheme(nextTheme, { applyDefaults: false, persist: true, notifyHost: true, logEvent: true });
+      switchUiThemeWithShatter(nextTheme, { applyDefaults: false, persist: true, notifyHost: true, logEvent: true });
     } else if(nextTheme){
       applyUiTheme(nextTheme, { applyDefaults: false, persist: true, notifyHost: false, logEvent: false });
     }
@@ -8058,6 +8434,7 @@ kbCaptureInput?.addEventListener('input', () => {
   }
 });
 
+syncUiThemePicker(document);
 selectTab('aim');
 sendToHost({ action: 'ready' });
 
@@ -8565,7 +8942,12 @@ window.handleHostMessage = function(d){
       if(d.enabled !== undefined) applyAnimation(!!d.enabled);
     }
     if(d.action === 'setUiTheme' && d.theme){
-      applyUiTheme(String(d.theme), { applyDefaults: d.applyDefaults === true, persist: true, notifyHost: false, logEvent: false });
+      const nextRemoteTheme = String(d.theme);
+      if(nextRemoteTheme !== STATE.uiTheme && activeId !== null){
+        switchUiThemeWithShatter(nextRemoteTheme, { applyDefaults: d.applyDefaults === true, persist: true, notifyHost: false, logEvent: false });
+      } else {
+        applyUiTheme(nextRemoteTheme, { applyDefaults: d.applyDefaults === true, persist: true, notifyHost: false, logEvent: false });
+      }
     }
     if(d.action === 'setGlass'){
       applyGlassEffect(false);
