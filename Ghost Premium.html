@@ -3274,9 +3274,9 @@ html.browser-mode .mob-modal {
 /* ═══ UI THEME: TACTICAL (tactical) ═══ */
 html[data-ui-theme="tactical"]{--accent:#f59e0b;
   --accent2:#fbbf24;
-  --bg:#090c10;
+  --bg:#020308;
   --line:rgba(203,213,225,.10);
-  --line2:rgba(203,213,225,.18);
+  --line2:rgba(255,0,51,.22);
   --txt:#e6ecf2;
   --txt2:#93a1b2;
   --txt3:#5f6f82;
@@ -3285,18 +3285,18 @@ html[data-ui-theme="tactical"]{--accent:#f59e0b;
 
   --ov:203,213,225;
   --hi:#f8fafc;
-  --panel-a:#0e1319;
-  --panel-b:#0a0e13;
-  --elev-a:#131a22;
-  --elev-b:#0d1218;
+  --panel-a:#020308;
+  --panel-b:#0b0f18;
+  --elev-a:#090d16;
+  --elev-b:#04060c;
   --thumb-bg:#0c1016;
   --swthumb:#64748b;
-  --chip-bg:rgba(6,9,13,.65);
-  --chip-bg-h:rgba(15,23,32,.9);
-  --feed-a:rgba(7,10,14,.78);
-  --feed-b:rgba(10,14,20,.65);
-  --rail-a:#11171f;
-  --rail-b:#0d1218;
+  --chip-bg:rgba(6,9,13,.68);
+  --chip-bg-h:rgba(15,23,32,.92);
+  --feed-a:rgba(4,6,12,.72);
+  --feed-b:rgba(7,10,17,.62);
+  --rail-a:rgba(4,6,12,.72);
+  --rail-b:rgba(7,10,18,.56);
   --shell-shadow:0 28px 70px -18px rgba(0,0,0,.92);
   --drop-shadow:0 18px 40px -12px rgba(0,0,0,.95);
   --radius:4px;
@@ -3304,7 +3304,7 @@ html[data-ui-theme="tactical"]{--accent:#f59e0b;
   --r-xs:2px;}
 html[data-ui-theme="tactical"][data-theme="light"]{--accent:#b45309;
   --accent2:#d97706;
-  --bg:#d7dee6;
+  --bg:#dfe5ed;
   --line:rgba(15,23,42,.15);
   --line2:rgba(15,23,42,.26);
   --txt:#111827;
@@ -3316,30 +3316,60 @@ html[data-ui-theme="tactical"][data-theme="light"]{--accent:#b45309;
   --ov:15,23,42;
   --hi:#020617;
   --panel-a:#eef2f6;
-  --panel-b:#e3e8ef;
+  --panel-b:#dfe5ee;
   --elev-a:#f8fafc;
   --elev-b:#e9eef4;
   --thumb-bg:#ffffff;
   --swthumb:#475569;
   --chip-bg:rgba(15,23,42,.08);
   --chip-bg-h:rgba(15,23,42,.14);
-  --feed-a:rgba(15,23,42,.08);
-  --feed-b:rgba(15,23,42,.04);
-  --rail-a:#e2e8f0;
-  --rail-b:#d8e0ea;
+  --feed-a:rgba(226,232,240,.62);
+  --feed-b:rgba(216,224,234,.52);
+  --rail-a:rgba(226,232,240,.78);
+  --rail-b:rgba(216,224,234,.68);
   --shell-shadow:0 24px 60px -20px rgba(15,23,42,.38);
   --drop-shadow:0 16px 36px -14px rgba(15,23,42,.28);}
 html[data-ui-theme="tactical"] body{font-family:'Chakra Petch',system-ui,sans-serif;
   letter-spacing:.01em;
-  background-color:var(--bg);
-  background-image:radial-gradient(rgba(var(--ov),.07) 1px, transparent 1px);
-  background-size:18px 18px;}
+  background-color:#020308;
+  background-image:
+    linear-gradient(rgba(255,0,51,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,0,51,.055) 1px, transparent 1px),
+    radial-gradient(circle at 15% 20%, rgba(255,0,51,.12) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(255,0,51,.10) 0%, transparent 45%),
+    linear-gradient(135deg, #020308 0%, #0b0f18 100%);
+  background-size:30px 30px, 30px 30px, 100% 100%, 100% 100%, 100% 100%;}
+html[data-ui-theme="tactical"][data-theme="light"] body{
+  background-color:#dfe5ed;
+  background-image:
+    linear-gradient(rgba(220,38,68,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220,38,68,.055) 1px, transparent 1px),
+    radial-gradient(circle at 15% 20%, rgba(255,0,51,.06) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(255,0,51,.05) 0%, transparent 45%),
+    linear-gradient(135deg, #eef2f6 0%, #dde4ee 100%);
+  background-size:30px 30px, 30px 30px, 100% 100%, 100% 100%, 100% 100%;}
 html[data-ui-theme="tactical"] .shell{border-radius:var(--radius);
-  border:1px solid var(--line2);
-  background:
-    linear-gradient(180deg, rgba(var(--ov),.025) 0%, transparent 18%),
-    linear-gradient(180deg, var(--panel-a), var(--panel-b));
-  box-shadow:var(--shell-shadow), 0 0 0 1px rgba(0,0,0,.35) inset;}
+  border:1px solid rgba(255,0,51,.28);
+  background-color:#020308;
+  background-image:
+    linear-gradient(rgba(255,0,51,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,0,51,.06) 1px, transparent 1px),
+    radial-gradient(circle at 15% 20%, rgba(255,0,51,.13) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(255,0,51,.11) 0%, transparent 45%),
+    linear-gradient(135deg, #020308 0%, #0b0f18 100%);
+  background-size:30px 30px, 30px 30px, 100% 100%, 100% 100%, 100% 100%;
+  box-shadow:var(--shell-shadow), 0 0 26px rgba(255,0,51,.18) inset;}
+html[data-ui-theme="tactical"][data-theme="light"] .shell{
+  border-color:var(--line2);
+  background-color:#e6ebf1;
+  background-image:
+    linear-gradient(rgba(220,38,68,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220,38,68,.055) 1px, transparent 1px),
+    radial-gradient(circle at 15% 20%, rgba(255,0,51,.07) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(255,0,51,.05) 0%, transparent 45%),
+    linear-gradient(135deg, #eef2f6 0%, #dde4ee 100%);
+  background-size:30px 30px, 30px 30px, 100% 100%, 100% 100%, 100% 100%;
+  box-shadow:var(--shell-shadow), 0 0 24px rgba(255,0,51,.07) inset;}
 html[data-ui-theme="tactical"] .shell::before{border-radius:0;
   padding:0;
   background:
@@ -3400,7 +3430,7 @@ html[data-ui-theme="tactical"] .nav{flex:1 1 auto;
     min-width:0;
     flex-direction:row;
     align-items:stretch;
-    gap:3px;}
+    gap:4px;}
 html[data-ui-theme="tactical"] .nav-item{flex:1 1 0;
     min-width:0;
     flex-direction:column;
@@ -3408,12 +3438,49 @@ html[data-ui-theme="tactical"] .nav-item{flex:1 1 0;
     justify-content:center;
     gap:3px;
     padding:5px 3px 6px;
-    border-radius:3px;
+    border-radius:4px;
     text-align:center;
-    border:1px solid transparent;}
-html[data-ui-theme="tactical"] .nav-item:hover{transform:none;
-    background:rgba(var(--ov),.05);
-    border-color:var(--line);}
+    background:linear-gradient(180deg, rgba(255,255,255,.065) 0%, rgba(255,255,255,.018) 52%, rgba(0,0,0,.24) 100%);
+    border:1px solid rgba(255,255,255,.08);
+    border-top-color:rgba(255,255,255,.17);
+    border-bottom-color:rgba(0,0,0,.48);
+    box-shadow:
+      0 2px 0 rgba(0,0,0,.55),
+      0 4px 7px -2px rgba(0,0,0,.45),
+      inset 0 1px 0 rgba(255,255,255,.12),
+      inset 0 -1px 0 rgba(0,0,0,.35);
+    transform:translateY(0);}
+html[data-ui-theme="tactical"][data-theme="light"] .nav-item{
+    background:linear-gradient(180deg, rgba(255,255,255,.84) 0%, rgba(255,255,255,.34) 55%, rgba(15,23,42,.08) 100%);
+    border-color:rgba(15,23,42,.13);
+    border-top-color:rgba(255,255,255,.95);
+    border-bottom-color:rgba(15,23,42,.26);
+    box-shadow:
+      0 2px 0 rgba(15,23,42,.18),
+      0 4px 8px -3px rgba(15,23,42,.18),
+      inset 0 1px 0 rgba(255,255,255,.90),
+      inset 0 -1px 0 rgba(15,23,42,.10);}
+html[data-ui-theme="tactical"] .nav-item:hover{transform:translateY(-1px);
+    background:linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.035) 52%, rgba(0,0,0,.18) 100%);
+    border-color:rgba(255,255,255,.14);
+    border-top-color:rgba(255,255,255,.26);
+    box-shadow:
+      0 3px 0 rgba(0,0,0,.58),
+      0 5px 10px -2px rgba(0,0,0,.50),
+      inset 0 1px 0 rgba(255,255,255,.18),
+      inset 0 -1px 0 rgba(0,0,0,.35);}
+html[data-ui-theme="tactical"][data-theme="light"] .nav-item:hover{
+    background:linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.52) 55%, rgba(15,23,42,.06) 100%);
+    border-top-color:#ffffff;
+    box-shadow:
+      0 3px 0 rgba(15,23,42,.20),
+      0 5px 10px -3px rgba(15,23,42,.22),
+      inset 0 1px 0 #ffffff;}
+html[data-ui-theme="tactical"] .nav-item:active{transform:translateY(1px);
+    box-shadow:
+      0 1px 0 rgba(0,0,0,.55),
+      0 2px 4px -1px rgba(0,0,0,.40),
+      inset 0 1px 0 rgba(255,255,255,.08);}
 html[data-ui-theme="tactical"] .nav-item .ic{width:20px;
     height:20px;
     border-radius:2px;
@@ -3430,17 +3497,38 @@ html[data-ui-theme="tactical"] .nav-item .txt{font-size:9px;
     max-width:100%;
     transform-origin:center center;}
 html[data-ui-theme="tactical"] .nav-item::after{display:none}
-html[data-ui-theme="tactical"] .nav-item.on,html[data-ui-theme="tactical"] .nav-item.on:hover{background:color-mix(in srgb,var(--accent) 13%,transparent);
-    border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
-    box-shadow:none;
-    transform:none;}
+html[data-ui-theme="tactical"] .nav-item.on,html[data-ui-theme="tactical"] .nav-item.on:hover{
+    background:linear-gradient(180deg, color-mix(in srgb,var(--accent) 26%, rgba(255,255,255,.08)) 0%, color-mix(in srgb,var(--accent) 13%, transparent) 55%, color-mix(in srgb,var(--accent) 7%, rgba(0,0,0,.22)) 100%);
+    border-color:color-mix(in srgb,var(--accent) 46%,var(--line));
+    border-top-color:color-mix(in srgb,var(--accent) 72%, #ffffff);
+    border-bottom-color:color-mix(in srgb,var(--accent) 45%, #000000);
+    box-shadow:
+      0 2.5px 0 color-mix(in srgb,var(--accent) 45%, #06090d),
+      0 5px 12px -3px color-mix(in srgb,var(--accent) 44%, transparent),
+      inset 0 1px 0 rgba(255,255,255,.30),
+      inset 0 -1px 0 color-mix(in srgb,var(--accent) 28%, transparent);
+    transform:translateY(-1px);}
+html[data-ui-theme="tactical"][data-theme="light"] .nav-item.on,
+html[data-ui-theme="tactical"][data-theme="light"] .nav-item.on:hover{
+    background:linear-gradient(180deg, color-mix(in srgb,var(--accent) 18%, #ffffff) 0%, color-mix(in srgb,var(--accent) 10%, #ffffff) 58%, color-mix(in srgb,var(--accent) 16%, rgba(15,23,42,.08)) 100%);
+    border-color:color-mix(in srgb,var(--accent) 52%, rgba(15,23,42,.18));
+    border-top-color:color-mix(in srgb,var(--accent) 55%, #ffffff);
+    box-shadow:
+      0 2.5px 0 color-mix(in srgb,var(--accent) 40%, rgba(15,23,42,.25)),
+      0 5px 12px -3px color-mix(in srgb,var(--accent) 32%, transparent),
+      inset 0 1px 0 rgba(255,255,255,.92);}
 html[data-ui-theme="tactical"] .nav-item.on .ic{background:transparent;
     box-shadow:none;}
-html[data-ui-theme="tactical"] .nav-item.on .ic svg{color:var(--accent)}
-html[data-ui-theme="tactical"] .nav-item.on::before{left:8px;right:8px;bottom:0;top:auto;
+html[data-ui-theme="tactical"] .nav-item.on .ic svg{color:var(--accent);
+    filter:drop-shadow(0 1px 3px color-mix(in srgb,var(--accent) 45%, transparent));}
+html[data-ui-theme="tactical"] .nav-item.on .txt{
+    text-shadow:0 1px 2px rgba(0,0,0,.45);}
+html[data-ui-theme="tactical"][data-theme="light"] .nav-item.on .txt{
+    text-shadow:none;}
+html[data-ui-theme="tactical"] .nav-item.on::before{left:8px;right:8px;bottom:1px;top:auto;
     transform:none;
     width:auto;height:2px;
-    border-radius:0;
+    border-radius:1px;
     background:var(--accent);
     box-shadow:0 0 8px var(--accent);}
 html[data-ui-theme="tactical"] .rail-foot{margin-top:0;
@@ -4830,9 +4918,9 @@ html[data-ui-theme="tactical"] .theme-btn > svg{
   z-index:2;
 }
 
-/* 1) Tactical TOP NAV TABS: spread smoothly from a center dot to fill the whole tab */
+/* 1) Tactical TOP NAV TABS: spread smoothly from a center dot while keeping subtle 3D plate depth */
 html[data-ui-theme="tactical"] .nav-item{
-  transition:border-color .9s ease, color .22s ease !important;
+  transition:border-color .45s ease, color .22s ease, transform .16s ease, box-shadow .22s ease, background .22s ease !important;
 }
 html[data-ui-theme="tactical"] .nav-item::after{
   content:'' !important;
@@ -4858,8 +4946,34 @@ html[data-ui-theme="tactical"] .nav-item::after{
 }
 html[data-ui-theme="tactical"] .nav-item.on,
 html[data-ui-theme="tactical"] .nav-item.on:hover{
-  background:rgba(var(--ov),.025) !important;
-  border-color:color-mix(in srgb,var(--accent) 55%,var(--line)) !important;
+  background:linear-gradient(180deg, color-mix(in srgb,var(--accent) 24%, rgba(255,255,255,.07)) 0%, color-mix(in srgb,var(--accent) 10%, rgba(255,255,255,.01)) 55%, rgba(0,0,0,.22) 100%) !important;
+  border-color:color-mix(in srgb,var(--accent) 52%,var(--line)) !important;
+  border-top-color:color-mix(in srgb,var(--accent) 72%, #ffffff) !important;
+  border-bottom-color:color-mix(in srgb,var(--accent) 45%, #000000) !important;
+  box-shadow:
+    0 2.5px 0 color-mix(in srgb,var(--accent) 45%, #06090d),
+    0 5px 12px -3px color-mix(in srgb,var(--accent) 44%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.30),
+    inset 0 -1px 0 color-mix(in srgb,var(--accent) 28%, transparent) !important;
+  transform:translateY(-1px) !important;
+}
+html[data-ui-theme="tactical"][data-theme="light"] .nav-item.on,
+html[data-ui-theme="tactical"][data-theme="light"] .nav-item.on:hover{
+  background:linear-gradient(180deg, color-mix(in srgb,var(--accent) 16%, #ffffff) 0%, color-mix(in srgb,var(--accent) 8%, #ffffff) 58%, rgba(15,23,42,.06) 100%) !important;
+  border-color:color-mix(in srgb,var(--accent) 54%, rgba(15,23,42,.18)) !important;
+  border-top-color:color-mix(in srgb,var(--accent) 55%, #ffffff) !important;
+  box-shadow:
+    0 2.5px 0 color-mix(in srgb,var(--accent) 40%, rgba(15,23,42,.25)),
+    0 5px 12px -3px color-mix(in srgb,var(--accent) 32%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.92) !important;
+  transform:translateY(-1px) !important;
+}
+html[data-ui-theme="tactical"] .nav-item.on:active{
+  transform:translateY(0.5px) !important;
+  box-shadow:
+    0 1px 0 color-mix(in srgb,var(--accent) 45%, #06090d),
+    0 2px 6px -2px color-mix(in srgb,var(--accent) 38%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.24) !important;
 }
 html[data-ui-theme="tactical"] .nav-item.on::after{
   opacity:1 !important;
