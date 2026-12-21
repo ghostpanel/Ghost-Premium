@@ -3276,7 +3276,7 @@ html[data-ui-theme="tactical"]{--accent:#f59e0b;
   --accent2:#fbbf24;
   --bg:#020308;
   --line:rgba(203,213,225,.10);
-  --line2:rgba(255,0,51,.22);
+  --line2:rgba(203,213,225,.18);
   --txt:#e6ecf2;
   --txt2:#93a1b2;
   --txt3:#5f6f82;
@@ -3295,8 +3295,8 @@ html[data-ui-theme="tactical"]{--accent:#f59e0b;
   --chip-bg-h:rgba(15,23,32,.92);
   --feed-a:rgba(4,6,12,.72);
   --feed-b:rgba(7,10,17,.62);
-  --rail-a:rgba(4,6,12,.72);
-  --rail-b:rgba(7,10,18,.56);
+  --rail-a:rgba(4,6,12,.56);
+  --rail-b:rgba(7,10,18,.48);
   --shell-shadow:0 28px 70px -18px rgba(0,0,0,.92);
   --drop-shadow:0 18px 40px -12px rgba(0,0,0,.95);
   --radius:4px;
@@ -3304,7 +3304,7 @@ html[data-ui-theme="tactical"]{--accent:#f59e0b;
   --r-xs:2px;}
 html[data-ui-theme="tactical"][data-theme="light"]{--accent:#b45309;
   --accent2:#d97706;
-  --bg:#dfe5ed;
+  --bg:#d7dee6;
   --line:rgba(15,23,42,.15);
   --line2:rgba(15,23,42,.26);
   --txt:#111827;
@@ -3316,60 +3316,49 @@ html[data-ui-theme="tactical"][data-theme="light"]{--accent:#b45309;
   --ov:15,23,42;
   --hi:#020617;
   --panel-a:#eef2f6;
-  --panel-b:#dfe5ee;
+  --panel-b:#e3e8ef;
   --elev-a:#f8fafc;
   --elev-b:#e9eef4;
   --thumb-bg:#ffffff;
   --swthumb:#475569;
   --chip-bg:rgba(15,23,42,.08);
   --chip-bg-h:rgba(15,23,42,.14);
-  --feed-a:rgba(226,232,240,.62);
-  --feed-b:rgba(216,224,234,.52);
-  --rail-a:rgba(226,232,240,.78);
-  --rail-b:rgba(216,224,234,.68);
+  --feed-a:rgba(15,23,42,.08);
+  --feed-b:rgba(15,23,42,.04);
+  --rail-a:#e2e8f0;
+  --rail-b:#d8e0ea;
   --shell-shadow:0 24px 60px -20px rgba(15,23,42,.38);
   --drop-shadow:0 16px 36px -14px rgba(15,23,42,.28);}
 html[data-ui-theme="tactical"] body{font-family:'Chakra Petch',system-ui,sans-serif;
   letter-spacing:.01em;
   background-color:#020308;
   background-image:
-    linear-gradient(rgba(255,0,51,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,0,51,.055) 1px, transparent 1px),
-    radial-gradient(circle at 15% 20%, rgba(255,0,51,.12) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(255,0,51,.10) 0%, transparent 45%),
-    linear-gradient(135deg, #020308 0%, #0b0f18 100%);
+    linear-gradient(color-mix(in srgb,var(--accent) 3.5%,transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb,var(--accent) 3.5%,transparent) 1px, transparent 1px),
+    radial-gradient(260px 250px at 0% 0%, color-mix(in srgb,var(--accent) 20%,transparent) 0%, color-mix(in srgb,var(--accent) 6.5%,transparent) 42%, transparent 78%),
+    radial-gradient(260px 250px at 100% 100%, color-mix(in srgb,var(--accent) 19%,transparent) 0%, color-mix(in srgb,var(--accent) 6%,transparent) 42%, transparent 78%),
+    linear-gradient(135deg, #020308 0%, #070a12 100%);
   background-size:30px 30px, 30px 30px, 100% 100%, 100% 100%, 100% 100%;}
 html[data-ui-theme="tactical"][data-theme="light"] body{
-  background-color:#dfe5ed;
-  background-image:
-    linear-gradient(rgba(220,38,68,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(220,38,68,.055) 1px, transparent 1px),
-    radial-gradient(circle at 15% 20%, rgba(255,0,51,.06) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(255,0,51,.05) 0%, transparent 45%),
-    linear-gradient(135deg, #eef2f6 0%, #dde4ee 100%);
-  background-size:30px 30px, 30px 30px, 100% 100%, 100% 100%, 100% 100%;}
+  background-color:var(--bg);
+  background-image:none;}
 html[data-ui-theme="tactical"] .shell{border-radius:var(--radius);
-  border:1px solid rgba(255,0,51,.28);
+  border:1px solid color-mix(in srgb,var(--accent) 22%,rgba(203,213,225,.12));
   background-color:#020308;
   background-image:
-    linear-gradient(rgba(255,0,51,.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,0,51,.06) 1px, transparent 1px),
-    radial-gradient(circle at 15% 20%, rgba(255,0,51,.13) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(255,0,51,.11) 0%, transparent 45%),
-    linear-gradient(135deg, #020308 0%, #0b0f18 100%);
+    linear-gradient(color-mix(in srgb,var(--accent) 3.8%,transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb,var(--accent) 3.8%,transparent) 1px, transparent 1px),
+    radial-gradient(280px 265px at 0% 0%, color-mix(in srgb,var(--accent) 22%,transparent) 0%, color-mix(in srgb,var(--accent) 7%,transparent) 40%, transparent 76%),
+    radial-gradient(280px 265px at 100% 100%, color-mix(in srgb,var(--accent) 20%,transparent) 0%, color-mix(in srgb,var(--accent) 6.5%,transparent) 40%, transparent 76%),
+    linear-gradient(135deg, #020308 0%, #070a12 100%);
   background-size:30px 30px, 30px 30px, 100% 100%, 100% 100%, 100% 100%;
-  box-shadow:var(--shell-shadow), 0 0 26px rgba(255,0,51,.18) inset;}
+  box-shadow:var(--shell-shadow), 0 0 0 1px rgba(0,0,0,.35) inset !important;}
 html[data-ui-theme="tactical"][data-theme="light"] .shell{
   border-color:var(--line2);
-  background-color:#e6ebf1;
-  background-image:
-    linear-gradient(rgba(220,38,68,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(220,38,68,.055) 1px, transparent 1px),
-    radial-gradient(circle at 15% 20%, rgba(255,0,51,.07) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(255,0,51,.05) 0%, transparent 45%),
-    linear-gradient(135deg, #eef2f6 0%, #dde4ee 100%);
-  background-size:30px 30px, 30px 30px, 100% 100%, 100% 100%, 100% 100%;
-  box-shadow:var(--shell-shadow), 0 0 24px rgba(255,0,51,.07) inset;}
+  background-color:var(--panel-a);
+  background-image:linear-gradient(180deg, var(--panel-a), var(--panel-b));
+  background-size:100% 100%;
+  box-shadow:var(--shell-shadow) !important;}
 html[data-ui-theme="tactical"] .shell::before{border-radius:0;
   padding:0;
   background:
@@ -4796,7 +4785,13 @@ html:not(.browser-mode) .shell::before,
 html:not(.browser-mode) .shell::after{
   border-radius:0 !important;
 }
-/* Tactical brackets align cleanly to sharp corners inside inset border */
+/* Tactical brackets align cleanly to sharp corners inside inset border without full-perimeter mist */
+html[data-ui-theme="tactical"]:not(.browser-mode) .shell{
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,var(--line2)) !important;
+}
+html[data-ui-theme="tactical"][data-theme="light"]:not(.browser-mode) .shell{
+  box-shadow:inset 0 0 0 1px var(--line2) !important;
+}
 html[data-ui-theme="tactical"]:not(.browser-mode) .shell::before{
   inset:0 !important;
 }
