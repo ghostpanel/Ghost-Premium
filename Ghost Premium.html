@@ -3395,7 +3395,7 @@ html[data-ui-theme="tactical"] .brand{flex:0 0 auto;
     border-right:1px solid var(--line);
     min-width:0;}
 html[data-ui-theme="tactical"] .brand b{font-family:'Chakra Petch',sans-serif;
-    font-size:20px;
+    font-size:20.5px;
     font-weight:700;
     letter-spacing:.10em;
     padding-left:.10em;
@@ -3406,44 +3406,33 @@ html[data-ui-theme="tactical"] .brand b{font-family:'Chakra Petch',sans-serif;
     -webkit-text-fill-color:var(--hi);
     color:var(--hi);
     animation:none;
-    transform:translateY(-1.5px);
-    text-shadow:
-      0.5px 1px 0 #cbd5e1,
-      1px 2px 0 #8292a8,
-      1.5px 3px 0 #334155,
-      2px 4px 1px rgba(0,0,0,.65),
-      2px 8px 8px rgba(0,0,0,.95),
-      0 10px 16px color-mix(in srgb,var(--accent) 36%,transparent);}
+    text-shadow:none;
+    transform:translateY(-1px);
+    filter:url(#tacBevelTitle);}
 html[data-ui-theme="tactical"][data-theme="light"] .brand b{background:none;
     -webkit-text-fill-color:var(--hi);
     color:var(--hi);
-    transform:translateY(-1.5px);
-    text-shadow:
-      0.5px 1px 0 #334155,
-      1px 2px 0 #64748b,
-      1.5px 3px 0 #94a3b8,
-      2px 7px 7px rgba(15,23,42,.34);}
-html[data-ui-theme="tactical"] .brand small{font-size:8px;
-    font-weight:700;
-    letter-spacing:.26em;
-    margin-top:3px;
-    padding-left:.26em;
+    text-shadow:none;
+    transform:translateY(-1px);
+    filter:url(#tacBevelTitleLight);}
+html[data-ui-theme="tactical"] .brand small{font-family:'Inter','Chakra Petch',sans-serif;
+    font-size:9.5px;
+    font-weight:800;
+    letter-spacing:.21em;
+    margin-top:2px;
+    padding-left:.21em;
     text-align:center;
     white-space:nowrap;
-    color:color-mix(in srgb,var(--accent) 52%,#ffffff);
-    transform:translateY(-1px);
-    text-shadow:
-      0.5px 1px 0 var(--accent),
-      1px 2px 0 color-mix(in srgb,var(--accent) 42%,#000000),
-      1.5px 5px 6px rgba(0,0,0,.96),
-      0 6px 12px color-mix(in srgb,var(--accent) 48%,transparent);}
+    overflow:visible;
+    color:color-mix(in srgb,var(--accent) 92%,#ffffff);
+    text-shadow:none;
+    transform:translateY(-0.5px);
+    filter:url(#tacBevelSub);}
 html[data-ui-theme="tactical"][data-theme="light"] .brand small{
     color:var(--accent);
-    transform:translateY(-1px);
-    text-shadow:
-      0.5px 1px 0 color-mix(in srgb,var(--accent) 58%,#000000),
-      1px 2px 0 color-mix(in srgb,var(--accent) 30%,#000000),
-      1.5px 5px 6px rgba(15,23,42,.26);}
+    text-shadow:none;
+    transform:translateY(-0.5px);
+    filter:url(#tacBevelSubLight);}
 html[data-ui-theme="tactical"] .nav{flex:1 1 auto;
     min-width:0;
     flex-direction:row;
@@ -5231,6 +5220,89 @@ html[data-ui-theme="solaris"] body.no-anim .nav-item.on .ic::before{
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none">
+  <defs>
+    <filter id="tacBevelTitle" x="-25%" y="-35%" width="150%" height="190%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.9" result="h"/>
+      <feSpecularLighting in="h" surfaceScale="3.6" specularConstant="1.75" specularExponent="22" lighting-color="#ffffff" result="spec">
+        <feDistantLight azimuth="255" elevation="52"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specClip"/>
+      <feDiffuseLighting in="h" surfaceScale="3.2" diffuseConstant="1.15" lighting-color="#ffffff" result="diff">
+        <feDistantLight azimuth="262" elevation="52"/>
+      </feDiffuseLighting>
+      <feComponentTransfer in="diff" result="diffLift">
+        <feFuncR type="linear" slope="0.55" intercept="0.45"/>
+        <feFuncG type="linear" slope="0.55" intercept="0.45"/>
+        <feFuncB type="linear" slope="0.55" intercept="0.45"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="diffLift" mode="multiply" result="shaded"/>
+      <feComposite in="shaded" in2="SourceAlpha" operator="in" result="shadedClip"/>
+      <feComposite in="specClip" in2="shadedClip" operator="arithmetic" k1="0" k2="0.85" k3="1" k4="0" result="beveled"/>
+      <feDropShadow in="SourceAlpha" dx="0" dy="2.2" stdDeviation="1.4" flood-color="#000000" flood-opacity="0.95" result="drop"/>
+      <feMerge>
+        <feMergeNode in="drop"/>
+        <feMergeNode in="beveled"/>
+      </feMerge>
+    </filter>
+    <filter id="tacBevelSub" x="-25%" y="-45%" width="150%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.48" result="h"/>
+      <feSpecularLighting in="h" surfaceScale="3.2" specularConstant="2.1" specularExponent="22" lighting-color="#ffffff" result="spec">
+        <feDistantLight azimuth="260" elevation="50"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specClip"/>
+      <feDiffuseLighting in="h" surfaceScale="2.4" diffuseConstant="1.15" lighting-color="#ffffff" result="diff">
+        <feDistantLight azimuth="265" elevation="55"/>
+      </feDiffuseLighting>
+      <feComponentTransfer in="diff" result="diffLift">
+        <feFuncR type="linear" slope="0.34" intercept="0.66"/>
+        <feFuncG type="linear" slope="0.34" intercept="0.66"/>
+        <feFuncB type="linear" slope="0.34" intercept="0.66"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="diffLift" mode="multiply" result="shaded"/>
+      <feComposite in="shaded" in2="SourceAlpha" operator="in" result="shadedClip"/>
+      <feComposite in="specClip" in2="shadedClip" operator="arithmetic" k1="0" k2="0.85" k3="1.05" k4="0" result="beveled"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.45" result="glowBlur"/>
+      <feOffset in="SourceGraphic" dx="0" dy="1.35" result="rimShift"/>
+      <feGaussianBlur in="rimShift" stdDeviation="0.25" result="rimEdge"/>
+      <feOffset in="SourceAlpha" dx="0" dy="0.95" result="darkOff"/>
+      <feFlood flood-color="#050002" flood-opacity="0.92" result="darkClr"/>
+      <feComposite in="darkClr" in2="darkOff" operator="in" result="darkLip"/>
+      <feMerge>
+        <feMergeNode in="glowBlur"/>
+        <feMergeNode in="rimEdge"/>
+        <feMergeNode in="darkLip"/>
+        <feMergeNode in="beveled"/>
+      </feMerge>
+    </filter>
+    <filter id="tacBevelTitleLight" x="-25%" y="-35%" width="150%" height="190%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="h"/>
+      <feSpecularLighting in="h" surfaceScale="3.2" specularConstant="1.3" specularExponent="22" lighting-color="#ffffff" result="spec">
+        <feDistantLight azimuth="255" elevation="52"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specClip"/>
+      <feComposite in="specClip" in2="SourceGraphic" operator="arithmetic" k1="0" k2="0.7" k3="1" k4="0" result="beveled"/>
+      <feDropShadow in="SourceAlpha" dx="0.5" dy="2" stdDeviation="1.4" flood-color="#0f172a" flood-opacity="0.35" result="drop"/>
+      <feMerge>
+        <feMergeNode in="drop"/>
+        <feMergeNode in="beveled"/>
+      </feMerge>
+    </filter>
+    <filter id="tacBevelSubLight" x="-25%" y="-45%" width="150%" height="210%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.5" result="h"/>
+      <feSpecularLighting in="h" surfaceScale="2.8" specularConstant="1.4" specularExponent="20" lighting-color="#ffffff" result="spec">
+        <feDistantLight azimuth="260" elevation="52"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specClip"/>
+      <feComposite in="specClip" in2="SourceGraphic" operator="arithmetic" k1="0" k2="0.75" k3="1" k4="0" result="beveled"/>
+      <feDropShadow in="SourceAlpha" dx="0.5" dy="1.4" stdDeviation="1.0" flood-color="#0f172a" flood-opacity="0.28" result="drop"/>
+      <feMerge>
+        <feMergeNode in="drop"/>
+        <feMergeNode in="beveled"/>
+      </feMerge>
+    </filter>
+  </defs>
+</svg>
 
 <div class="shell" id="shell">
   <aside class="rail">
