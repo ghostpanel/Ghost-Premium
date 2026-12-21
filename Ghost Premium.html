@@ -3369,16 +3369,19 @@ html[data-ui-theme="tactical"] .rail{flex:0 0 auto;
     border-bottom:1px solid var(--line2);
     background:linear-gradient(180deg, var(--rail-a), var(--rail-b));}
 html[data-ui-theme="tactical"] .brand{flex:0 0 auto;
-    align-items:flex-start;
-    text-align:left;
-    padding:0 10px 0 2px;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:0 9px 0 3px;
     border-right:1px solid var(--line);
-    min-width:96px;}
+    min-width:0;}
 html[data-ui-theme="tactical"] .brand b{font-family:'Chakra Petch',sans-serif;
-    font-size:15px;
+    font-size:20px;
     font-weight:700;
-    letter-spacing:.16em;
-    padding-left:0;
+    letter-spacing:.10em;
+    padding-left:.10em;
+    line-height:.95;
+    white-space:nowrap;
     background:none;
     -webkit-text-fill-color:var(--hi);
     color:var(--hi);
@@ -3388,8 +3391,10 @@ html[data-ui-theme="tactical"][data-theme="light"] .brand b{background:none;
     color:var(--hi);}
 html[data-ui-theme="tactical"] .brand small{font-size:7.5px;
     letter-spacing:.26em;
-    margin-top:2px;
-    padding-left:0;
+    margin-top:3px;
+    padding-left:.26em;
+    text-align:center;
+    white-space:nowrap;
     text-shadow:none;}
 html[data-ui-theme="tactical"] .nav{flex:1 1 auto;
     min-width:0;
